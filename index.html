@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Mi Álbum 30° Aniversario</title>
+<meta name="claude:search" content="Álbum oscuro y dorado para completar las 191 cartas Pokémon del 30 aniversario (30th Celebration). Las que ya se tienen brillan a color con marca verde y precio de mercado; las que faltan se ven apagadas, con precio de tienda en Colombia, envío y botón para añadir al carrito. Las imágenes de las cartas se enlazan desde TCGdex cuando el navegador lo permite, con paisajes originales por tipo como respaldo, y se puede poner foto propia a cada carta, cargar varias por número o configurar una fuente de imágenes por URL o JSON. También: checklist, carrito, lista de compras, rastreador de colección TCG.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Kanit:ital,wght@0,600;0,700;1,700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121620;--p1:#1b2130;--p2:#262e41;--line:#36405a;--ink:#f4f1e6;--mut:#a9b2c8;--gold:#f7c948;--gold2:#ffe59a;--ok:#35d07f;--cy:#6fd8ff;--deep:#1a1405}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:130px}
+h1,h2,h3,.num{font-family:Kanit,Figtree,sans-serif;font-weight:700;line-height:1.05;margin:0}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:auto;padding-inline:16px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:20px 0 6px;background:radial-gradient(90% 150% at 100% 0,#5a430f88,#0000 70%)}
+.top{display:flex;align-items:center;gap:14px}
+.top h1{font-size:clamp(25px,7.2vw,40px);flex:1}
+.medal{width:66px;height:66px;flex:none}
+form.f{display:grid}
+#note{display:flex;align-items:center;gap:6px;background:#3a2f12;color:var(--gold2);border-radius:14px;padding:8px 4px 8px 14px;margin-top:10px;font-size:15px}#note .x{color:inherit}
+.prog{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 8px;font-weight:700}
+.prog .num{color:var(--gold);font-size:24px}
+.track{height:14px;border-radius:99px;background:var(--p2);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d99a1c,var(--gold) 60%,var(--gold2));transition:width .5s}
+</style>
+<header><div class="wrap"><div class="top"><h1>Mi Álbum 30° Aniversario</h1>
+<svg class="medal" viewBox="0 0 80 80" aria-hidden="true"><g fill="#f7c948"><path d="M40 1l7 8 10-4 3 10 11 1-2 11 9 6-6 8 6 9-10 5 2 10-11 1-3 10-10-3-6 7-7-7-10 3-3-10-11-1 2-10-10-5 6-9-6-8 9-6-2-11 11-1 3-10 10 4z"/></g><circle cx="39.500" cy="40" r="27" fill="#1a1405"/><circle cx="39.500" cy="40" r="23.500" fill="none" stroke="#f7c948" stroke-width="1.500"/><text x="40" y="51" text-anchor="middle" font-family="Kanit,sans-serif" font-weight="700" font-size="30" fill="#ffe59a">30</text></svg></div>
+<div class="prog"><span id="score">Colección</span><span class="num" id="pct"></span></div><div class="track" role="img" id="track"><i id="fill"></i></div></div></header>
+<div class="wrap"><div id="note" hidden><p>Claude bloquea las imágenes reales de TCGdex. Se ven al abrir el álbum en tu navegador o en tu propio sitio.</p><button class="x" id="noteX" aria-label="Cerrar aviso">×</button></div></div>
+
+<style>
+.tools{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 0 10px}
+.find{position:relative}.find .i{position:absolute;left:15px;top:14px;color:var(--mut);pointer-events:none}
+#q{width:100%;height:48px;border:1.5px solid var(--line);border-radius:16px;background:var(--p1);padding:0 14px 0 46px;appearance:none}
+#q::placeholder{color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:2px 16px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;border:1.5px solid var(--line);border-radius:99px;background:none;padding:0 15px;font-weight:700;white-space:nowrap}
+#sts button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+#sts button[data-st=have][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#04220f}
+.sub{display:flex;align-items:center;gap:4px;margin-top:4px}
+#secs{flex:1;gap:4px;margin:0 0 0 -16px;padding-right:4px}
+#secs button{border:0;border-radius:0;padding:0 9px;color:var(--mut);box-shadow:inset 0 -3px #0000}
+#secs button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+.sq{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:var(--p1);display:grid;place-items:center}
+#cols svg{fill:currentColor;width:20px;height:20px}
+
+.grid{--n:2;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px 14px;margin-top:8px}
+.grid.d{--n:3;gap:18px 10px}
+@media(min-width:620px){.grid{--n:4}.grid.d{--n:6}}@media(min-width:980px){.grid{--n:6}.grid.d{--n:8}}
+.grid h2{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font-size:24px;margin-top:12px}.grid h2 span{color:var(--gold);font-size:18px}
+.card{display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:auto 370px;padding:4px;margin:-4px}
+.shot{position:relative}
+.face{display:block;position:relative;width:100%;aspect-ratio:63/88;border:2px solid var(--line);border-radius:16px;padding:0;overflow:hidden;background:var(--p1);isolation:isolate}
+.face .art,.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.8);opacity:.34}
+.face .no{position:absolute;left:10px;bottom:7px;font:italic 700 clamp(30px,11vw,46px)/1 Kanit,sans-serif;color:#fff;opacity:.6;text-shadow:0 2px 0 #0008}
+.face .no small{font-size:.42em;margin-left:2px}
+.pill{position:absolute;z-index:1;top:8px;right:8px;display:flex;align-items:center;gap:4px;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:800;line-height:1.3;background:#121620e0;color:var(--ink);border:1.5px solid var(--mut)}
+.pill .i{width:14px;height:14px;stroke-width:3.6}
+.own .face,.face.own{border-color:var(--gold)}
+.own .face{box-shadow:0 0 0 1px #f7c94855,0 6px 24px -6px #f7c94899}
+.own .art,.own img{filter:none!important;opacity:1!important}.own .no{opacity:1!important}
+.own .shot .face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 32%,#ffffff4d 44%,#fff0 55%);pointer-events:none}
+.own .pill{background:var(--ok);border-color:var(--ok);color:#04220f}
+.in .face{border-color:var(--cy)}.in .art,.in img{opacity:.6!important;filter:grayscale(.3)!important}
+.in .pill{background:var(--cy);border-color:var(--cy);color:#062430}
+.face img.x1{visibility:hidden}.face img.ok{visibility:visible}.face:has(img.ok) .art{display:none}
+.face img{opacity:.5}
+.face:has(img.ok) .no{left:8px;bottom:8px;font:700 15px/1.2 Figtree,sans-serif;background:#121620e0;border-radius:8px;padding:4px 8px;text-shadow:none;opacity:1}.face:has(img.ok) .no small{font-size:1em;margin:0}
+.ed{display:none}.face:has(img.ok) .ed{display:block;position:absolute;left:8px;bottom:40px;font-size:13px;font-weight:700;line-height:1.2;background:var(--gold2);color:var(--deep);border-radius:8px;padding:3px 7px}.row .ed{display:none!important}
+.d .face:has(img.ok) .no{font-size:13px;left:5px;bottom:7px;padding:4px 6px}.d .ed{left:5px!important}
+.cam.z{inset:0 auto auto 0}
+.cam{position:absolute;right:0;bottom:0;width:48px;height:48px;border:0;background:none;padding:7px;display:grid;place-items:center}
+.cam .i{width:34px;height:34px;padding:7px;border-radius:50%;background:#121620d0;stroke-width:2.2}
+.card h3{font:700 16px/1.2 Figtree,sans-serif;margin-top:10px}.card h3 b{color:var(--gold);font-weight:800}
+.price{margin:3px 0 10px;line-height:1.25}.price .num{font-size:21px}.price small{font-size:13px;color:var(--mut);display:block}
+.add,.have{width:100%;border-radius:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 6px;font-size:15px;line-height:1.1}
+.add{margin-top:auto;border:0;background:var(--gold);color:var(--deep)}.in .add{background:none;color:var(--cy);box-shadow:inset 0 0 0 2px var(--cy)}
+.have{border:0;background:none;color:var(--ok);min-height:44px}
+.have .i,.add .i{width:18px;height:18px}
+.step{margin-top:auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;background:var(--p1);border-radius:13px;font-weight:800}
+.step button{border:0;background:none;height:46px;font-size:23px;padding:0}
+.d .face{border-radius:12px}.d .pill{top:5px;right:5px;padding:4px 6px}.sm{display:none}.d .sm{display:inline}.d .lg{display:none}.d .card h3{font-size:14px}.d .price .num{font-size:17px}.d .add,.d .have{font-size:14px}.d .face .no{left:7px;font-size:clamp(24px,8vw,34px)}.d .step{grid-template-columns:36px 1fr 36px}.d .pill .i{display:none}.d .own .pill .i,.d .in .pill .i{display:block}
+.empty{grid-column:1/-1;padding:56px 16px;text-align:center;font-weight:700;color:var(--mut)}
+.act{display:flex;justify-content:center;margin-top:28px}
+.btn{min-height:50px;padding:8px 18px;border-radius:15px;border:1.5px solid var(--line);background:none;font-weight:800;text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.go{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.legal{text-align:center;color:var(--mut);font-size:13px;margin-top:10px}
+footer{margin-top:30px;text-align:center;color:var(--mut);font-size:14px}
+</style>
+<div class="tools"><div class="wrap">
+  <div class="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM20 20l-4.800-4.800"/></svg><input id="q" type="search" placeholder="Nombre, número, colección o ID" aria-label="Buscar carta" autocomplete="off"></div>
+  <div class="chips" id="sts" role="group" aria-label="Estado"></div>
+</div></div>
+<main class="wrap">
+  <div class="sub"><div class="chips" id="secs" role="group" aria-label="Sección del set"></div><button class="sq" id="cfg" aria-label="Configurar imágenes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.500 9h.01"/></svg></button><button class="sq" id="cols"></button></div>
+  <div class="grid" id="grid"></div>
+  <div class="act"><button class="btn" id="act"></button></div>
+</main>
+<footer class="wrap" id="src"></footer>
+<p class="wrap legal">Imágenes de TCGdex. Álbum personal, no oficial. Pokémon y el arte de las cartas pertenecen a The Pokémon Company, Nintendo, Creatures y GAME FREAK.</p>
+
+<style>
+#bar{position:fixed;inset:auto 12px calc(14px + env(safe-area-inset-bottom,0px));margin:auto;max-width:560px;min-height:66px;border:1.5px solid var(--gold);border-radius:20px;background:#1f2739;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;text-align:left;z-index:5;box-shadow:0 10px 34px #000b;line-height:1.25}
+#bar>.i{color:var(--gold);width:26px;height:26px}
+#bar b{display:block;font-weight:800}#bar small{font-size:14px;color:var(--mut)}
+#bar>span:nth-of-type(1){flex:1}
+#bar em{font-style:normal;font-weight:800;background:var(--gold);color:var(--deep);border-radius:13px;padding:13px 14px;white-space:nowrap}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(580px,100vw);max-width:none;max-height:90dvh;border-radius:26px 26px 0 0;background:var(--p1);color:var(--ink);overflow:auto}
+@media(min-width:700px){dialog{margin:auto;border-radius:26px}}
+dialog::backdrop{background:#070a11cc}
+.ct{padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:20px}
+.hd{display:flex;justify-content:space-between;align-items:center}.hd h2{font-size:29px}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;border-radius:50%;flex:none;color:var(--mut)}
+.shop{background:var(--bg);border-radius:20px;padding:16px 14px 14px;display:grid;gap:4px}.shop h3{font-size:20px;color:var(--gold);margin-bottom:4px}
+.row{display:grid;grid-template-columns:44px 1fr auto 40px;gap:12px;align-items:center;min-height:68px}
+.row .face{border-radius:8px;border-width:1.5px}.row .no{display:none}
+.row span b{display:block;font-weight:700;line-height:1.2}.row a{color:var(--cy);font-size:14px;font-weight:700;display:inline-block;padding:4px 0;text-underline-offset:3px}
+.row .x{width:40px}
+.sum{display:flex;justify-content:space-between;padding:4px 52px 12px 0;color:var(--mut)}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;padding:0 4px}.tot span{color:var(--mut)}.tot b{text-align:right}.tot .num{font-size:36px;color:var(--gold)}.tot strong{font-size:20px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.big{width:min(100%,330px);margin:auto;border-radius:16px;display:block}
+.cap{text-align:center;color:var(--mut);font-size:15px}div.big{aspect-ratio:63/88}
+.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 10px}.found button{border:0;background:none;padding:0;text-align:center;font-size:14px;line-height:1.25}.found img{width:100%;aspect-ratio:63/88;border-radius:8px;display:block;margin-bottom:5px;background:var(--p2)}.found b,.found small{display:block;overflow-wrap:anywhere}.found small{color:var(--mut);font-size:13px}
+.fit{aspect-ratio:63/88;object-fit:cover}
+.f{gap:10px}.f .mut{color:var(--mut);font-size:14px}.f label{font-weight:700}.f #cfgMsg{background:var(--p2);border-radius:12px;padding:10px 12px;font-weight:700;overflow-wrap:anywhere}
+.warn{background:#3a2f12;color:var(--gold2);border-radius:12px;padding:10px 12px;font-size:15px}
+.f input:not([type=radio]),.f textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:13px;background:var(--p1);color:inherit;font:inherit;padding:10px 13px;resize:vertical}.f ::placeholder{color:var(--mut)}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0 20px}legend{font-weight:700;padding:0}fieldset label{display:flex;align-items:center;gap:8px;min-height:44px}[type=radio]{width:20px;height:20px;accent-color:var(--gold)}
+.pop{animation:pop .28s}@keyframes pop{50%{transform:scale(1.045)}}
+#toast{position:fixed;inset:14px 12px auto;margin:auto;max-width:420px;background:var(--ink);color:#121620;border-radius:16px;padding:6px 6px 6px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;z-index:9;min-height:56px}
+#toast button{border:0;border-radius:12px;background:#121620;color:var(--gold);min-height:44px;padding:0 14px;font-weight:800}
+</style>
+<button id="bar" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l3 11h10l3-8H7M9 20h.01M17 20h.01"/></svg><span><b id="barT"></b><small id="barP"></small></span><em>Ver carrito</em></button>
+<dialog id="dlg" aria-label="Carrito"><div class="ct" id="ct"></div></dialog>
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="files" accept="image/*" multiple hidden><input type="file" id="back" accept=".json,application/json" hidden><input type="file" id="json" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
+
+<script type="application/json" id="seed">{"q":{"023":1,"024":1,"025":1,"026":2,"028":2,"032":2,"033":2,"034":1,"035":1,"036":2,"038":2,"039":1,"040":1,"041":2,"042":1,"043":1,"047":1,"048":2,"049":1,"051":3,"052":1,"139":1,"146":1,"156":1,"c203-193":2},"k":{}}</script>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+/* ---------- cartas y precios base; meta/prices en la base de datos manda si es más reciente ---------- */
+let P={date:'2026-12-25',shopDate:'2026-12-26',trm:3386.60,usd:{},cop:{}};
+const names=`Exeggcute .16|Alolan Exeggutor .18|Volbeat .16|Illumise .16|Tropius .13|Cherubi .16|Cherrim .18|Vivillon .12|Vulpix .15|Ninetales .14|Moltres .17|Ho-Oh .21 R|Victini .15|Reshiram .15 R|Fuecoco ex .36|Slowpoke .20|Lapras .16|Articuno .17|Kyogre .17 R|Palkia .16 R|Greninja ex .33|Wishiwashi .14|Pikachu .47|Pikachu .38|Pikachu .34|Pikachu .44|Pikachu .50|Pikachu .52|Pikachu .44|Pikachu .42|Pikachu .37|Pikachu .55|Pikachu .45|Pikachu .46|Pikachu .44|Pikachu .49|Pikachu .41|Pikachu .42|Pikachu .47|Pikachu 1.92|Pikachu .43|Pikachu .46|Pikachu .44|Pikachu .44|Pikachu .53|Pikachu .40|Pikachu .43|Pikachu .41|Pikachu .42|Pikachu .46|Pikachu .39|Pikachu .45|Pikachu ex .56|Pikachu ex .66|Zapdos .18|Zekrom .19 R|Zeraora .17|Toxel .16|Toxtricity .17|Toxtricity .18|Morpeko .16|Miraidon .19 R|Mewtwo .28 R|Mewtwo ex .54|Mew .34 R|Mew ex .79|Marill .14|Azumarill .15|Espeon .23|Espeon ex .46|Sylveon ex .53|Unown .19|Drifloon .16|Cresselia .17|Chandelure .16|Xerneas .15 R|Comfey .15|Cosmog .13|Cosmoem .15|Lunala .17 R|Gimmighoul .12|Groudon .19 R|Lucario .27|Seismitoad .15|Lycanroc .14|Koraidon .13 R|Nidoran ♀ .15|Nidorina .16|Alolan Meowth .18|Gengar ex .64|Umbreon .25|Umbreon ex .53|Murkrow .15|Scraggy .19|Zorua .14|Zoroark .15|Deino .19|Zweilous .16|Hydreigon .19|Yveltal .14 R|Galarian Meowth .14|Jirachi ex .40|Dialga .14 R|Ferrothorn .15|Solgaleo .15 R|Zacian .15 R|Zamazenta .18 R|Gholdengo .15|Salamence ex .49|Jangmo-o .16|Hakamo-o .13|Kommo-o .15|Meowth .18|Kangaskhan .18|Ditto .20|Eevee .19|Eevee .20|Eevee .21|Snorlax .19|Igglybuff .17|Lugia .23 R|Hisuian Zorua .13|Hisuian Zoroark .20|Minior .18|Maushold .21|Poké Pad .19|Switch .17|Ultra Ball .19|Alolan Exeggutor .86|Moltres 2.09|Lapras 2.26|Articuno 2.17|Zapdos 2.08|Toxtricity 1.19|Morpeko 1.47|Drifloon 1.05|Chandelure 1.07|Lycanroc .88|Alolan Meowth 1.99|Scraggy .83|Galarian Meowth 2.24|Gholdengo .91|Kommo-o .96|Meowth 3.30|Hisuian Zorua 1.62|Maushold 4.51|Fuecoco ex 8.80|Greninja ex 12.57|Pikachu ex 27.97|Pikachu ex 31.64|Mewtwo ex 28.56|Mew ex 55.27|Sylveon ex 28.04|Gengar ex 39.81|Jirachi ex 22.10|Salamence ex 9.07|Mewtwo ex 20.07|Mew ex 26.40`.split('|');
+const pika=`Thunder Shock;Ken Sugimori|Volt Tackle;danciao|Spark;satoma|Peer At;Takeshi Nakamura|Nap;Asako Ito|Pika Ball;sowsow|Find a Friend;James Turner|Mach Bolt;DOM|Gnaw;Atsushi Furusawa|Scurry About;Tomokazu Komiya|Tiny Charge;Narumi Sato|Pika Chain;USGMEN|Rollout;Susumu Maeya|Slight Intrusion;OKACHEKE|Pika Punch;Yuu Nishida|Targeted Spark;Tetsu Kayama|Iron Tail;Teeziro|Overwriting Bolt;Shinji Kanda|Zap Kick;Rianti Hidayat|Pika Bolt;Akira Komayama|Tropical Vibes;OOYAMA|Agility;akagi|Static Shock;Naoyo Kimura|Smash Kick;svlt|Play Rough;Atsuko Nishida|Store Up;KIYOTAKA OSHIYAMA|Fighting Lightning;Nurikabe|Satisfied Spark;Shimaris Yukichi|Lightning Crash;nagimiso|Anger Bolt;Kazuki Minami`.split('|').map(s=>s.split(';'));
+const classic=`4/102 Charizard;110.70;fu|5/109 Delcatty;2.06;no|11/101 Genesect EX;4.14;pl|11/113 Metagross;3.55;me|18/132 Misty;3.02;en|19/109 Dark Tyranitar;5.64;os|25/111 Sneasel;2.28;os|33/181 Pikachu & Zekrom GX;18.20;ra|41/122 Greninja BREAK;6.34;ag|43/146 Uxie;2.10;ps|47/127 Crobat G;2.15;ps|50/185 Raikou;6.76;ra|57/111 Buzzwole GX;1.81;lu|58/102 Pikachu;11.61;ra|69/132 Erika's Jigglypuff;4.51;no|85/124 Rayquaza EX;14.31;no|89/149 Solgaleo GX;4.75;me|94/102 Gengar;37.07;ps|99/102 Darkrai & Cresselia LEGEND (arriba);11.70;os|100/102 Darkrai & Cresselia LEGEND (abajo);10.81;os|101/101 N;8.02;en|106/105 Shining Celebi;13.67;pl|106/106 Palkia LV.X;6.07;ag|106/160 M Gardevoir EX;6.98;ps|108/115 Scizor ex;6.68;me|114/264 Mew VMAX;15.07;ps|123/172 Arceus VSTAR;6.01;no|138/202 Zacian V;4.47;me|149/147 Lugia;113.40;no|203/193 Magikarp;56.07;ag`.split('|');
+/* tienda: número precio, con "d" si el enlace repite el número */
+const shop=`2 600d 89 600d 18 800d 75 700d 7 700 6 700 77 600 79 700 78 700 74 700 97 600 103 700 73 700d 69 800 70 1900 1 600 15 1600d 101 800d 81 600 21 1400d 82 600 111 800 122 600d 12 800 99 500 4 600 110 600 102 1400d 112 700d 86 600 19 800 17 700d 83 900 121 1000 80 700 85 600d 67 800 125 700d 113 900d 65 1100 64 2300d 157 73900 124 600 62 900 11 800d 130 6800d 93 600 87 600 88 500 10 900 20 600 24 1700d 25 1300d 27 2300d 29 1700d 36 1800d 47 1900d 53 2300d 150 118600d 14 800 109 1600d 84 600 16 900 119 800 105 700 127 700 71 1900d 58 600 59 800d 60 600d 5 600 92 2300 72 700 13 700 8 600 3 600 9 600 76 800 100 700 106 700 55 900d 56 800`.split(' ');
+const shopC={'123/172':20200,'19/109':17900,'203/193':202200,'43/146':7600};
+const T={pl:['Planta','#d7f5a3,#79c64a'],fu:['Fuego','#ffd9a0,#ff7a45'],ag:['Agua','#c9f0ff,#53aef0'],ra:['Rayo','#fff3a6,#ffc21a'],ps:['Psíquico','#f6d5ff,#c07be6'],lu:['Lucha','#f5d2b3,#d08350'],os:['Oscura','#c9d3da,#7a8fa0'],me:['Metal','#f3f5f6,#aab7bf'],dr:['Dragón','#ffe9a8,#c9a02e'],no:['Incolora','#fff,#d9cfc0'],en:['Entrenador','#d5f6ee,#62c5b2']};
+const foil=[];/* sin uso visual: los colores están en pal y palK */
+const typeOf=n=>n<9||n==129?'pl':n<16||n==130||n==147?'fu':n<23||n==131||n==132||n==148?'ag':n<63||(n>132&&n<136)||n==149||n==150?'ra':n<82||n==136||n==137||(n>150&&n<154)||n>156?'ps':n<87||n==138?'lu':n<101||n==139||n==140||n==154?'os':n<109||n==141||n==142||n==155?'me':n<113||n==143||n==156?'dr':n<126||(n>143&&n<147)?'no':'en';
+const es=s=>s.replace(/^Alolan (.+)/,'$1 de Alola').replace(/^Galarian (.+)/,'$1 de Galar').replace(/^Hisuian (.+)/,'$1 de Hisui').replace("Erika's Jigglypuff",'Jigglypuff de Erika').replace(/^Dark (.+)/,'$1 oscuro').replace('Shining Celebi','Celebi brillante').replace(/^Switch$/,'Cambio (Switch)');
+const slug=s=>s.toLowerCase().replace('♀','f').replace(/[^a-z0-9]+/g,'-');
+const C=[];
+names.forEach((s,i)=>{const n=i+1,m=s.match(/^(.+) ([\d.]+)( R)?$/),en=m[1],id=String(n).padStart(3,'0'),k=n>22&&n<53?n-22:0,t=typeOf(n);
+ P.usd[id]=+m[2];
+ C.push({id,n,en,name:es(en),no:id+'/128',big:k?String(k).padStart(2,'0'):id,sub:k?k+' de 30':'',k,t,f:k?foil[k%6]:T[t][1],sec:n>128?'sec':'main',
+  rar:k?'Rara Pikachu':n>156?'Rara futurista':n>146?'Ilustración especial':n>128?'Ilustración rara':/ ex$/.test(en)?'Doble rara':m[3]?'Rara':'Común',atk:k?pika[k-1][0]:'',art:k?pika[k-1][1]:''})});
+[['R','rojo',3799.84,'#ffc3b8,#f04a30'],['G','verde',2970.84,'#cdf5c0,#3fae4c'],['B','azul',3913.44,'#c4d9ff,#3f6fe0']].forEach(([l,c,p,f],i)=>{const id='mew'+l;P.usd[id]=p;C.push({id,n:159+i,en:'Mew '+l+'/RGB',name:'Mew '+c,no:l+'/RGB',big:l,sub:'RGB',k:0,t:'ps',f,sec:'sec',rar:'Rara RGB'})});
+classic.forEach((s,i)=>{const[a,p,t]=s.split(';'),no=a.split(' ')[0],en=a.slice(no.length+1),id='c'+no.replace('/','-');P.usd[id]=+p;if(shopC[no])P.cop[id]=shopC[no];
+ C.push({id,n:200+i,en,name:es(en).replace(' & ',' y '),no,big:no.split('/')[0],sub:'/'+no.split('/')[1],k:0,t,f:T[t][1],sec:'cla',rar:'Colección clásica',url:shopC[no]?`https://tcgcolombia.com/producto/singles/${slug(en)}-${no.replace('/','-')}-holofoil-me-30th-celebration-classic-collection/`:''})});
+const by=Object.fromEntries(C.map(c=>[c.id,c]));
+for(let i=0;i<shop.length;i+=2){const c=C[shop[i]-1],d=shop[i+1].endsWith('d');P.cop[c.id]=parseInt(shop[i+1]);c.url=`https://tcgcolombia.com/producto/singles/${slug(c.en)}-${c.id}-128-${d?c.id+'-128-':''}holofoil-me-30th-celebration/`}
+const base=P;
+
+/* PHP TCG: número precio [ruta si no es la normal] */
+const php=`47 4000 pikachu-16|51 3000 pikachu-14|48 4000 pikachu-15|41 3000|43 3000 pikachu-18|46 4000 pikachu-17|28 4000 pikachu-21|35 4000|49 3000|53 4000 pikachu-ex-4|30 3000|38 3000|27 4000 pikachu-12|52 3000 pikachu-11|45 4000|130 16000|145 11000 hisuian-zorua|81 1000|115 2000 ditto-3|5 1000|120 1000 igglybuff|140 6000 scraggy-1|95 1000|75 1000|91 2000|89 1000|55 1000|118 2000|63 2000|66 12000 mew-ex-3|109 3000 salamence-ex-1|85 1000|117 2000|13 1000|70 3000 espeon-ex-2|15 3000 fuecoco-ex|144 21000 meowth-4|6 1000|126 2000 poke-pad-126-128-holo-nm-30th-celebration|103 1000|90 6000 gengar-ex-1|92 4000 umbreon-ex-2|113 1000|122 1000|121 2000|14 1000|125 2000 maushold|61 1000 morpeko-1|111 1000 hakamo-o|12 2000|110 1000|16 1000|134 8000 toxtricity-2|58 1000|56 1000 zekrom-2|107 1000|9 1000|67 1000|78 1000|119 1000 snorlax-6|108 1000|80 1000|17 1000|88 1000|60 1000|21 3000 greninja-ex-6|11 1000|1 1000|8 1000|96 1000|71 4000 sylveon-ex-4|77 1000|68 1000|97 1000|19 1000|86 1000|59 1000|72 2000 unown|101 1000|124 1000|74 1000|73 1000|100 1000|2 1000|7 2000`.split('|');
+P.php={};php.forEach(s=>{const[n,p,h]=s.split(' '),c=C[n-1];P.php[c.id]=+p;c.url2='https://www.phptcg.com/products/'+(h||`${slug(c.en)}-${c.id}-128-holo-nm-30th-celebration`)});
+const vid={'027':'68751905161367','030':'68847614853271','045':'68847610331287','046':'68751907192983'};
+/* envío: TCG Colombia, nacional; PHP TCG, nacional 20.000 + 3.000 de servicio */
+const SH=[{k:'cop',name:'TCG Colombia',ship:20000,url:c=>c.url,wa:'573002545449'},{k:'php',name:'PHP TCG',ship:23000,url:c=>c.url2,wa:'573114799449'}];
+/* ---------- ilustraciones propias: un paisaje por tipo, con variaciones ---------- */
+/* a = luz, b = medio, d = oscuro */
+const pal={pl:['#cdf58c','#3f9e4a','#0d3326'],fu:['#ffd27a','#f0592b','#46101f'],ag:['#b5efff','#2f8be0','#0b2a5e'],ra:['#fff0a0','#f0a917','#55260a'],ps:['#f6ccff','#9b52db','#2a1060'],lu:['#f9d3a0','#c4682f','#421e10'],os:['#c5d2ea','#4a5f88','#10172f'],me:['#f0f6fa','#8499aa','#22303e'],dr:['#ffe79f','#c08f1f','#33245a'],no:['#ffffff','#b9a78f','#4a3f58'],en:['#cffaee','#2ca88f','#0a393f']};
+const palK=[['#fff0a0','#f0a917','#55260a'],['#ffe0b0','#f07a2a','#5a1a10'],['#ffd3e2','#ea5a8c','#50102f'],['#c9f4ff','#2f9bdf','#0c2c5c'],['#e2f9b0','#58ad3c','#133a20'],['#ead8ff','#8f5ce0','#2a1360']];
+const scene={
+pl:([a,b,d],x)=>`<circle cx="${x}" cy="66" r="24" fill="${a}" opacity=".8"/><path d="M0 118Q35 90 70 114T126 104V176H0z" fill="${b}"/><path d="M63 148V84" stroke="${a}" stroke-width="5"/><path d="M63 116C38 116 28 98 26 76c25 2 36 18 37 40zM63 100c22 0 34-16 37-38-25 2-36 16-37 38z" fill="${a}"/><path d="M0 146Q40 122 80 140T126 136V176H0z" fill="${d}"/>`,
+fu:([a,b,d],x)=>`<path d="M63 22c4 18 22 24 20 44a20 20 0 0 1-40 0c0-11 8-15 8-26 7 3 9 9 9 15 4-9 5-20 3-33z" fill="${a}"/><path d="M63 58c2 8 9 10 9 18a9 9 0 0 1-18 0c0-8 7-10 9-18z" fill="${b}"/><path d="M4 158L46 88h34l42 70z" fill="${d}"/><path d="M46 88h34l-6 20-8-8-5 28-7-24-5 8z" fill="${a}"/><path d="M0 150q30-14 63 0t63-4v30H0z" fill="${b}"/><path d="M0 162q40-10 126 2v12H0z" fill="${d}"/>`,
+ag:([a,b,d],x)=>`<circle cx="${x}" cy="40" r="17" fill="${a}" opacity=".45"/><path d="M63 34c13 18 20 28 20 39a20 20 0 0 1-40 0c0-11 7-21 20-39z" fill="${a}"/><path d="M52 72a11 11 0 0 0 11 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M0 112q16-16 32 0t32 0 32 0 32 0v64H0z" fill="${a}" opacity=".7"/><path d="M-16 126q16-16 32 0t32 0 32 0 32 0 32 0v50H-16z" fill="${b}"/><path d="M0 144q16-14 32 0t32 0 32 0 32 0v32H0z" fill="${d}"/>`,
+ra:([a,b,d],x)=>`<g fill="${a}" opacity=".22"><path d="M63 78L-10 10v36zM63 78L30-20h26zM63 78L90-20h26zM63 78L136 40v34zM63 78L-10 100v34zM63 78l73 34v36z"/></g><path d="M76 18L32 86h23l-11 56 50-76H70z" fill="${d}"/><path d="M73 22L37 83h23l-10 46 38-60H65z" fill="${a}"/><g fill="${d}"><circle cx="18" cy="150" r="24"/><circle cx="52" cy="158" r="22"/><circle cx="84" cy="152" r="26"/><circle cx="116" cy="158" r="22"/></g>`,
+ps:([a,b,d],x)=>`<g fill="none" stroke="${a}" stroke-width="2.500"><ellipse cx="63" cy="76" rx="54" ry="20" transform="rotate(-24 63 76)"/><ellipse cx="63" cy="76" rx="54" ry="20" transform="rotate(34 63 76)" opacity=".6"/></g><circle cx="63" cy="76" r="24" fill="${a}"/><path d="M46 60a24 24 0 0 0 34 33 24 24 0 0 1-34-33z" fill="${b}" opacity=".6"/><circle cx="112" cy="54" r="7" fill="#fff"/><circle cx="20" cy="44" r="5" fill="${a}"/><circle cx="24" cy="112" r="8" fill="${b}"/><path d="M0 156q63-34 126 0v20H0z" fill="${d}"/>`,
+lu:([a,b,d],x)=>`<circle cx="${x}" cy="54" r="26" fill="${a}"/><path d="M-8 150L42 58l24 44 16-22 52 70z" fill="${b}"/><path d="M42 58l24 44-14 8-10-14-12 14-9-13zM82 80l20 27-12 4-8-10-9 6-2-10z" fill="${a}"/><path d="M0 140l24-12 22 10 28-14 26 14 26-8v46H0z" fill="${d}"/>`,
+os:([a,b,d],x)=>`<path d="M88 84A34 34 0 1 1 62 24a27 27 0 0 0 26 60z" fill="${a}"/><path d="M0 134l14-26 12 22 16-36 16 34 14-22 14 24 16-38 24 44v40H0z" fill="${b}"/><path d="M0 154l18-18 16 14 20-24 18 22 18-16 16 14 20-14v44H0z" fill="${d}"/>`,
+me:([a,b,d],x)=>`<g fill="none" stroke="${a}" opacity=".35" stroke-width="2"><path d="M63 8l58 34v68l-58 34-58-34V42z"/><path d="M63-12l76 44v88l-76 44-76-44V32z"/></g><path d="M63 32l38 22v44l-38 22-38-22V54z" fill="${a}"/><path d="M63 76l38-22v44l-38 22z" fill="${b}"/><path d="M63 76L25 54v44l38 22z" fill="#fff" opacity=".5"/><circle cx="63" cy="76" r="12" fill="${d}"/><path d="M0 150l40-14 46 10 40-12v42H0z" fill="${d}"/>`,
+dr:([a,b,d],x)=>`<path d="M34 36h58l20 28-49 66-49-66z" fill="${b}"/><path d="M34 36l12 28h34l12-28z" fill="${a}"/><path d="M46 64h34l-17 66z" fill="${a}" opacity=".75"/><path d="M34 36L14 64h32z" fill="#fff" opacity=".55"/><path d="M0 152q63-26 126 0v24H0z" fill="${d}"/>`,
+no:([a,b,d],x)=>`<path d="M63 22l13 41 41 13-41 13-13 41-13-41-41-13 41-13z" fill="${a}"/><path d="M63 22v108l-13-41-41-13 41-13z" fill="${b}" opacity=".45"/><g fill="${a}" opacity=".85"><circle cx="12" cy="156" r="20"/><circle cx="42" cy="162" r="22"/></g><g fill="${d}"><circle cx="78" cy="164" r="22"/><circle cx="110" cy="158" r="26"/><path d="M0 162h126v14H0z"/></g>`,
+en:([a,b,d],x)=>`<circle cx="${x}" cy="40" r="15" fill="${a}" opacity=".7"/><path d="M0 120L30 82l22 26 26-40 48 56v52H0z" fill="${b}"/><path d="M63 74l42 68H21z" fill="${a}"/><path d="M63 92l15 50H48z" fill="${d}"/><path d="M63 74V50l18 7-18 8" fill="#fff" stroke="#fff" stroke-width="2"/><path d="M0 140h126v36H0z" fill="${d}"/>`};
+const draws=c=>{const p=c.k?palK[c.k%6]:c.no.endsWith('/RGB')?{R:['#ffc9bd','#e8402a','#470d12'],G:['#d4f8c5','#37a548','#0b3420'],B:['#c6d9ff','#3a68e0','#0d1d58']}[c.no[0]]:pal[c.t],[a,b,d]=p,s=c.n*7919%997,x=24+s%30;let st='';for(let i=0;i<7;i++){const v=(s*(i+3)*37)%1009;st+=`<circle cx="${v%126}" cy="${4+v%70}" r="${1+v%3*.6}"/>`}
+ return`<svg class="art" viewBox="0 0 126 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:linear-gradient(${160+s%40}deg,${d},${b} 78%)"><g fill="#fff" opacity=".65">${st}</g><g${s%2?' transform="translate(126 0) scale(-1 1)"':''}>${scene[c.t](p,x)}</g></svg>`};
+/* ---------- estado ---------- */
+const mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const secs=[['all','Todo',()=>true],['pk','Pikachu',c=>c.k],['main','Set',c=>c.sec=='main'&&!c.k],['sec','Secretas',c=>c.sec=='sec'],['cla','Clásicas',c=>c.sec=='cla']];
+const sts=[['all','Todas',()=>true],['have','Tengo',c=>q(c)>0],['miss','Faltan',c=>!q(c)],['cart','En carrito',c=>inC(c)],['dup','Repetidas',c=>q(c)>1]];
+let Q={},K={},db=null,ready=false,S={sec:'all',st:'all',q:'',d:0},F={},assets=null,pick=null,CFG={v:2,base:'',map:{},first:'src'},blocked=false;const Fail={},Loaded={};
+const setS=o=>{if(secs.some(s=>s[0]==o?.sec))S.sec=o.sec;if(sts.some(s=>s[0]==o?.st))S.st=o.st;if(typeof o?.q=='string')S.q=o.q;if(o&&'d'in o)S.d=o.d?1:0};
+const q=c=>Q[c.id]||0, inC=c=>!!K[c.id]&&!q(c), cop=v=>'$'+new Intl.NumberFormat('es-CO').format(Math.round(v/100)*100);
+/* mejor oferta de una carta suelta: precio + envío más barato */
+const best=c=>SH.filter(s=>P[s.k][c.id]).map(s=>({s,p:P[s.k][c.id]})).sort((a,b)=>a.p+a.s.ship-b.p-b.s.ship)[0], ref=c=>P.usd[c.id]*P.trm;
+const label=c=>(c.k?'Pikachu '+c.big:c.name+' '+c.no);
+const market=c=>'https://www.facebook.com/marketplace/search/?query='+encodeURIComponent(c.en.replace(/\W+/g,' ')+' 30 aniversario');
+const ico={cam:'<path d="M3 8h4l2-3h6l2 3h4v11H3zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z"/>',zoom:'<path d="M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM20 20l-4.800-4.800"/>',cart:'<path d="M2 4h3l3 11h10l3-8H7M9 20h.01M17 20h.01"/>',ok:'<path d="M4 13l5 5L20 6"/>',copy:'<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>'};
+const svg=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ico[n]}</svg>`;
+const num=c=>c.id[0]=='c'?c.id.slice(1):c.id.startsWith('mew')?c.id[3]:c.id;
+/* qué imagen toca: automática (TCGdex) o foto propia, según la preferencia; si una falla, sigue la otra y al final la ilustración */
+const pickSrc=c=>{const e=auto(c)[0],m=F[c.id]?{u:F[c.id].url,k:'mine'}:null;return CFG.first=='src'?e||m:m||e};
+const art=c=>{const m=pickSrc(c);return(m&&!m.x?'':draws(c))+(m?`<img src="${esc(m.u)}" alt="" loading="lazy" decoding="async"${m.x?` data-x="${c.id}" class="x1${Loaded[m.u]?' ok':''}" referrerpolicy="no-referrer"`:' class="ok"'}>`+(m.k=='orig'?'<span class="ed">Edición original</span>':''):'')+`<span class="no">${c.big}${c.k?'<small>/30</small>':''}</span>`};
+/* reparte el carrito entre tiendas: primero cubre más cartas, luego el total más barato con envío */
+function plan(){const L=C.filter(inC);let win=null;
+ for(let m=0;m<1<<SH.length;m++){const use=SH.filter((_,i)=>m>>i&1),g=use.map(s=>({s,items:[],sub:0}));let n=0;
+  for(const c of L){let b=null;for(const x of g){const p=P[x.s.k][c.id];if(p&&(!b||p<b.p))b={x,p}}if(b){b.x.items.push(c);b.x.sub+=b.p;n++}}
+  const G=g.filter(x=>x.items.length),sub=G.reduce((a,x)=>a+x.sub,0),ship=G.reduce((a,x)=>a+x.s.ship,0),tot=sub+ship;
+  if(!win||n>win.n||(n==win.n&&tot<win.tot))win={n,sub,ship,tot,G}}
+ win.none=L.filter(c=>!best(c));win.all=L;return win}
+const tiles={},heads={};
+const tile=c=>{const o=q(c),i=inC(c),b=best(c),l=esc(label(c));
+ const pill=o?svg('ok')+'TENGO':i?svg('cart')+'<span class="lg">EN </span>CARRITO':'FALTA';
+ const cam=`<button class="cam" data-pic="${c.id}" aria-label="${F[c.id]?'Cambiar':'Poner'} foto de ${l}">${svg('cam')}</button>`+`<button class="cam z" data-zoom="${c.id}" aria-label="Ampliar ${l}">${svg('zoom')}</button>`;
+ return`<div class="shot"><button class="face" ${o?`data-off="${c.id}" aria-label="Desmarcar ${l}"`:`data-cart="${c.id}" aria-label="${i?'Quitar del carrito':'Añadir al carrito'}: ${l}"`}>${art(c)}<span class="pill">${pill}</span></button>${cam}</div>
+<h3><b>#${esc(c.no)}</b> ${esc(c.name)}</h3>`+(o?`<div class="price"><span class="num">${cop(ref(c))}</span><small>precio de mercado</small></div><div class="step"><button data-id="${c.id}" data-d="-1" aria-label="Quitar una ${l}">−</button><span>${o}</span><button data-id="${c.id}" data-d="1" aria-label="Sumar una ${l}">+</button></div>`
+ :`<div class="price"><span class="num">${b?cop(b.p):'≈ '+cop(ref(c))}</span><small>${b?`+ ${cop(b.s.ship)} envío`:'+ envío, sin tienda aún'}</small></div><button class="add" data-cart="${c.id}" aria-pressed="${i}">${svg(i?'ok':'cart')}${i?'<span>En carrito</span>':'<span class="lg">Añadir al carrito</span><span class="sm">Carrito</span>'}</button><button class="have" data-id="${c.id}" data-d="1" aria-label="Ya tengo ${l}">${svg('ok')}<span>La tengo</span></button>`)};
+function draw(){
+ const have=C.filter(q).length,pc=Math.round(have/C.length*100),sec=secs.find(s=>s[0]==S.sec),pool=C.filter(sec[2]);
+ $('score').textContent=ready?`Colección: ${have} / ${C.length} cartas`:'Colección';$('pct').textContent=ready?pc+'%':'';
+ $('fill').style.width=(ready?have/C.length*100:0)+'%';$('track').ariaLabel=`${have} de ${C.length} cartas`;
+ $('sts').innerHTML=sts.map(s=>`<button data-st="${s[0]}" aria-pressed="${s[0]==S.st}">${s[1]}${ready&&s[0]!='all'?` (${pool.filter(s[2]).length})`:''}</button>`).join('');
+ $('secs').innerHTML=secs.map(s=>`<button data-sec="${s[0]}" aria-pressed="${s[0]==S.sec}">${s[1]}</button>`).join('');
+ $('grid').classList.toggle('d',!!S.d);$('cols').ariaLabel=S.d?'Ver cartas más grandes':'Ver más cartas por fila';
+ $('cols').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${S.d?'<path d="M3 3h8v18H3zM13 3h8v18h-8z"/>':'<path d="M2 4h5.500v16H2zM9.250 4h5.500v16h-5.500zM16.500 4H22v16h-5.500z"/>'}</svg>`;
+ const nd=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),w=nd(S.q.trim().replace(/^#/,'')),stf=sts.find(s=>s[0]==S.st)[2];
+ const L=!ready?[]:pool.filter(stf).filter(c=>!w||(/^\d+$/.test(w)?parseInt(c.no,10)==+w||c.k==+w:w.split(/\s+/).every(t=>nd([c.name,c.en,c.no,c.rar,dexId(c),CL[c.id]?.orig||'',c.sec=='cla'?'30th classic collection coleccion clasica clasicas':'30th celebration mega evolution'].join(' ')).includes(t.replace(/^#/,'')))));
+ const g=$('grid');
+ if(!L.length)g.innerHTML=`<p class="empty">${!ready?'Cargando…':w?'Ninguna carta coincide':S.st=='miss'?'¡Completa! No te falta ninguna.':S.st=='cart'?'Tu carrito está vacío. Toca una carta que te falte.':'Nada por aquí todavía'}</p>`;
+ else{const els=[];for(const s of secs.slice(1)){const M=L.filter(s[2]);if(!M.length)continue;const all=C.filter(s[2]),h=heads[s[0]]??=document.createElement('h2');h.innerHTML=`${s[1]}<span>${all.filter(q).length} / ${all.length}</span>`;els.push(h);
+   for(const c of M){const t0=tile(c);let t=tiles[c.id];if(!t||t.h!=t0){const el=document.createElement('article');el.className='card '+(q(c)?'own':inC(c)?'in':'');el.innerHTML=t0;if(t?.el.parentNode)t.el.replaceWith(el);t=tiles[c.id]={h:t0,el}}els.push(t.el)}}
+  if(g.children.length!=els.length||els.some((e,i)=>g.children[i]!=e))g.replaceChildren(...els)}
+ const out=L.filter(c=>!q(c)&&!inC(c)&&best(c));
+ $('act').hidden=!ready||(S.st=='miss'?!out.length||!!w:S.st!='dup'||!L.length);
+ $('act').textContent=S.st=='dup'?'Copiar lista para cambiar':`Añadir ${out.length} al carrito`;
+ const p=plan();$('bar').hidden=!p.all.length;$('barT').textContent=`${p.all.length} ${p.all.length==1?'carta':'cartas'}${p.n?' • '+cop(p.sub):''}`;$('barP').textContent=p.n?`+ ${cop(p.ship)} envío`:'Precio por confirmar';
+ $('src').textContent=`Precios del ${P.shopDate.split('-').reverse().join('/')}. El envío se paga una vez por tienda. “≈” es el precio de mercado en EE. UU.`+(ready&&!db?' Se guarda solo en este navegador.':'');
+ if($('dlg').open&&!$('ct').dataset.pic)p.all.length?cart(p):$('dlg').close();
+}
+const row=(c,price,url,t)=>`<div class="row"><div class="face own">${art(c)}</div><span><b>${esc(c.name)} ${c.k?c.big+'/30':'#'+esc(c.no)}</b><a href="${esc(url)}" target="_blank" rel="noopener">${t}</a></span><strong>${price}</strong><button class="x" data-cart="${c.id}" aria-label="Quitar ${esc(label(c))}">×</button></div>`;
+const wa=(n,L)=>`https://wa.me/${n}?text=${encodeURIComponent('Hola, quiero estas cartas del 30 aniversario (30th Celebration): '+L.map(c=>`${c.name} ${c.no}`).join(', ')+'. ¿Las tienen? ¿Cuánto es con envío?')}`;
+function cart(p){delete $('ct').dataset.pic;
+ $('ct').innerHTML=`<div class="hd"><h2>Carrito</h2><button class="x" data-close aria-label="Cerrar">×</button></div>`+
+ p.G.map(({s,items})=>{const one=s.k=='php'&&items.every(c=>vid[c.id]);return`<section class="shop"><h3>${s.name}</h3>${items.map(c=>row(c,cop(P[s.k][c.id]),s.url(c)||market(c),'Ver oferta')).join('')}<div class="sum"><span>Envío</span><b>${cop(s.ship)}</b></div><a class="btn go" target="_blank" rel="noopener" href="${one?'https://www.phptcg.com/cart/'+items.map(c=>vid[c.id]+':1').join(','):wa(s.wa,items)}">${one?'Comprar':'Pedir por WhatsApp'}</a></section>`}).join('')+
+ (p.none.length?`<section class="shop"><h3>Sin tienda por ahora</h3>${p.none.map(c=>row(c,'≈ '+cop(ref(c)),market(c),'Buscar en Marketplace')).join('')}<a class="btn" target="_blank" rel="noopener" href="${wa(SH[1].wa,p.none)}">Preguntar a PHP TCG</a></section>`:'')+
+ (p.n?`<div class="tot"><span>Cartas</span><b>${cop(p.sub)}</b><span>Envío</span><b>${cop(p.ship)}</b><strong>Total</strong><b class="num">${cop(p.tot)}</b></div>`:'')+`<div class="duo"><button class="btn" data-copy>${svg('copy')}Copiar lista de compras</button><button class="btn" data-got>${svg('ok')}Ya me llegaron</button></div>`}
+const listText=p=>['Lista de compras, 30° Aniversario',...p.G.map(({s,items})=>`${s.name} (envío ${cop(s.ship)})\n`+items.map(c=>`• ${label(c)}${c.k?' ('+c.no+')':''}: ${cop(P[s.k][c.id])}`).join('\n')),...(p.none.length?['Por conseguir\n'+p.none.map(c=>`• ${label(c)}: ≈ ${cop(ref(c))}`).join('\n')]:[]),...(p.n?[`Total con envío: ${cop(p.tot)}`]:[])].join('\n\n');
+const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Lista copiada'),()=>toast('No se pudo copiar'));
+/* ---------- guardar ---------- */
+const busy={};let tt,undo;
+const wait=[];let run=0;
+function push(id){if(!db){mem.set('album30-q',Q);mem.set('album30-k',K);return}if(busy[id]){busy[id]=2;return}busy[id]=1;wait.push(id);if(run<4)work()}
+/* de a pocas a la vez, con reintentos, para que agregar cien cartas no se pase del límite */
+async function work(){run++;while(wait.length){const id=wait.shift();let n=0;for(;;){busy[id]=1;try{await db.doc('cards/'+id).set({q:Q[id]||0,c:K[id]?1:0});n=0;if(busy[id]!=2)break}catch{if(++n>4){toast('No se guardó todo. Intenta otra vez.');break}await new Promise(r=>setTimeout(r,700*2**n))}}delete busy[id]}run--}
+function put(ch,msg){if(!ready)return;const old={};for(const id in ch){old[id]=[Q[id]||0,K[id]||0];const[n,k]=ch[id];Q[id]=Math.max(0,Math.min(99,n));K[id]=Q[id]?0:k}draw();for(const id in ch)push(id);msg?toast(msg,()=>put(old)):$('toast').hidden=true}
+function toast(t,u){clearTimeout(tt);undo=u;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!u;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,4000)}
+$('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo&&undo()};
+const ui=()=>{mem.set('album30-ui4',{sec:S.sec,st:S.st,d:S.d});draw()};
+addEventListener('click',e=>{const b=e.target.closest('button');if(e.target==$('dlg'))return $('dlg').close();if(!b)return;const d=b.dataset;
+ if('close'in d)$('dlg').close();
+ else if(d.pic)askPic(d.pic);else if(d.zoom)zoom(d.zoom);else if(d.rm)rmPic(d.rm);else if('savepic'in d)keepDraft();else if(d.find)finder(d.find);else if(d.use)useUrl(d.use,d.u);else if(d.useurl)useUrl(d.useurl,$('fu').value.trim());else if(d.auto)useAuto(d.auto);
+ else if('dex'in d){blocked=false;for(const u in Fail){delete Fail[u];delete Err[u]}dexState='Consultando TCGdex…';D={};dexInfo();loadDex(true)}else if('backup'in d)backup();else if('restore'in d)$('back').click();else if(b.id=='noteX'){mem.set('album30-note',1);$('note').hidden=true}
+ else if('many'in d)$('files').click();else if('json'in d)$('json').click();else if('savecfg'in d)applyCfg();
+ else if('nocfg'in d){setCfg({v:2,first:CFG.first});$('cfgUrl').value=$('cfgMap').value='';saveCfg().then(()=>say('Fuente quitada. Tus fotos siguen guardadas.'),()=>say('No se pudo guardar el cambio.'));draw()}
+ else if(b.id=='cfg')config();
+ else if('got'in d){const L=C.filter(inC),ch={};L.forEach(c=>ch[c.id]=[1,0]);$('dlg').close();put(ch,L.length==1?'Marcada':L.length+' marcadas')}
+ else if(d.off){const c=by[d.off];put({[c.id]:[0,0]},`${label(c)} desmarcada`);tiles[c.id]?.el.querySelector('.face').focus({preventScroll:true})}
+ else if('copy'in d){$('dlg').close();copy(listText(plan()))}
+ else if(b.id=='cols'){S.d=S.d?0:1;ui()}
+ else if(d.cart){const id=d.cart,k=b.className;put({[id]:[Q[id]||0,K[id]?0:1]});const f=tiles[id]?.el;f?.classList.add('pop');if(!$('dlg').open)f?.querySelector(k=='add'?'.add':'.face')?.focus({preventScroll:true})}
+ else if(d.id){const c=by[d.id],n=q(c)+ +d.d;put({[c.id]:[n,0]},n==1&&d.d>0?`✓ ${label(c)}`:n?'':`${label(c)} desmarcada`);if(n<2)tiles[c.id]?.el.classList.add('pop')}
+ else if(d.sec){S.sec=d.sec;S.q=$('q').value='';ui()}else if(d.st){S.st=d.st;ui()}
+ else if(b.id=='bar'){cart(plan());openDlg()}
+ else if(b.id=='act'){if(S.st=='dup'){const m=C.filter(c=>c.k&&!q(c)).map(c=>c.big),t='Hola, tengo repetidas del 30 aniversario para cambiar: '+C.filter(c=>q(c)>1).map(c=>label(c)+(q(c)>2?` (${q(c)-1})`:'')).join(', ')+'.'+(m.length?` Busco Pikachu ${m.join(', ')}.`:'');copy(t)}
+  else{const ch={};const f=secs.find(s=>s[0]==S.sec)[2];C.filter(c=>f(c)&&!q(c)&&!K[c.id]&&best(c)).forEach(c=>ch[c.id]=[0,1]);put(ch,Object.keys(ch).length+' al carrito')}}});
+$('q').oninput=e=>{S.q=e.target.value;draw()};
+/* ---------- TCGdex: imágenes automáticas. Solo se enlazan; nada se descarga ni se guarda en la página ---------- */
+const DEX='https://api.tcgdex.net/v2/en/',PIC='https://assets.tcgdex.net/';
+/* clásicas: número impreso, número en el set 30th-c e identificador de la edición original (30th-c aún no trae imagen) */
+const CL=Object.fromEntries('4-102 001 base1-4|5-109 002 ex1-5|11-113 003 ex11-11|11-101 004 bw10-11|18-132 005 gym1-18|19-109 006 ex7-19|25-111 007 neo1-25|33-181 008 sm9-33|41-122 009 xy9-41|43-146 010 dp6-43|47-127 011 pl1-47|50-185 012 swsh4-50|57-111 013 sm4-57|58-102 014 base1-58|69-132 015 gym2-69|85-124 016 bw6-85|89-149 017 sm1-89|94-102 018 hgss4-94|99-102 019 hgss4-99|100-102 020 hgss4-100|101-101 021 bw3-101|106-106 022 dp4-106|106-160 023 xy5-106|106-105 024 neo4-106|108-115 025 ex10-108|114-264 026 swsh8-114|123-172 027 swsh9-123|138-202 028 swsh1-138|149-147 029 ecard2-149|203-193 030 sv02-203'.split('|').map(s=>{const[a,n,o]=s.split(' ');return['c'+a,{own:'30th-c-'+n,orig:o}]}));
+const dexId=c=>CL[c.id]?.own||'30th-'+num(c),plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+let D={},dexState='Consultando TCGdex…';
+const okPic=u=>typeof u=='string'&&u.startsWith(PIC)&&/^[\w./-]+$/.test(u.slice(PIC.length))?u:'';
+/* respaldo si la API no responde: la ruta de imagen del set principal es fija */
+const dexPic=c=>D[dexId(c)]||(!Object.keys(D).length&&c.sec!='cla'?PIC+'en/me/30th/'+num(c):'');
+const getJ=async p=>{const r=await fetch(DEX+p,{signal:AbortSignal.timeout?.(15000)});if(!r.ok)throw Error(r.status);return r.json()};
+async function loadDex(force){const old=mem.get('album30-dex');if(old?.m&&typeof old.m=='object'){D=Object.fromEntries(Object.entries(old.m).filter(([,u])=>okPic(u)));dexInfo();if(!force&&Date.now()-old.t<6048e5)return}
+ try{const o=Object.values(CL).map(x=>x.orig),[a,b,c]=await Promise.all([getJ('sets/30th'),getJ('sets/30th-c'),getJ('cards?id=eq:'+encodeURIComponent(o.join('|')))]);
+  const all=Object.fromEntries([...a.cards,...b.cards,...c].map(x=>[x.id,x])),m={};
+  /* una imagen solo se usa si el nombre de TCGdex coincide con el de la carta */
+  for(const k of C)for(const id of[dexId(k),CL[k.id]?.orig]){const x=all[id],n=plain(x?.name||''),e=plain(k.en);if(n&&okPic(x.image)&&(n.startsWith(e)||e.startsWith(n)))m[id]=x.image}
+  D=m;dexState='';mem.set('album30-dex',{t:Date.now(),m})}
+ catch{dexState=Object.keys(D).length?'':'No se pudo consultar TCGdex desde aquí.'}
+ dexInfo();draw();
+ /* TCGdex anuncia imagen para los Mew RGB, pero el archivo puede no existir: se comprueba */
+ for(const c of C.filter(c=>c.no.endsWith('/RGB'))){const u=D[dexId(c)]&&D[dexId(c)]+'/high.webp';if(u&&!blocked&&!await probe(u)&&navigator.onLine)Fail[u]=1}dexInfo();redraw()}
+function dexInfo(){const n=C.filter(c=>auto(c).some(x=>x.k=='dex'||x.k=='orig')).length,e=$('dexN');if(e)e.textContent=blocked?'Claude bloquea estas imágenes. Se ven al abrir el álbum en tu navegador o en un hosting.':dexState||`${n} de ${C.length} cartas con imagen`;
+ $('note').hidden=!blocked||!!mem.get('album30-note')}
+/* orden de candidatas automáticas: enlace elegido para esa carta, TCGdex, edición original, URL base */
+const auto=c=>blocked?[]:[[CFG.map[c.id],'url'],[dexPic(c)&&dexPic(c)+'/high.webp','dex'],[D[CL[c.id]?.orig]&&D[CL[c.id].orig]+'/high.webp','orig'],[CFG.base&&CFG.base.replaceAll('{numero}',num(c)),'url']].filter(([u])=>u&&!Fail[u]).map(([u,k])=>({u,k,x:1}));
+/* buscar otra imagen para una carta */
+let seq=0;
+function finder(id){const c=by[id];$('ct').dataset.pic=id;$('ct').innerHTML=head('Elegir imagen')+`<section class="shop f"><h3>${esc(label(c))}</h3><form id="ff" class="f"><label for="fq">Nombre, número o identificador</label><input id="fq" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Pikachu 27 o 30th-027"><label for="fs">Colección (opcional)</label><input id="fs" autocomplete="off" placeholder="30th Celebration"><button class="btn go">Buscar en TCGdex</button></form><p id="cfgMsg" role="status" hidden></p><div class="found" id="found"></div>
+<label for="fu">O pega el enlace de una imagen</label><input id="fu" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://…"><button class="btn" data-useurl="${id}">Usar este enlace</button>${CFG.map[id]?`<button class="btn" data-auto="${id}">Volver a la automática</button>`:''}</section>`;
+ $('fq').value=c.en.replace(/ \(.*/,'');$('ff').onsubmit=e=>{e.preventDefault();find(id)};openDlg()}
+async function find(id){const me=++seq,t=$('fq').value.trim(),s=$('fs').value.trim(),q=new URLSearchParams;if(!t&&!s)return say('Escribe un nombre, número o identificador.');
+ if(/^[\w.]+(-[\w.]+)+$/.test(t)&&/\d/.test(t))q.set('id','eq:'+t);
+ else{const w=t.split(/\s+/),n=w.map(x=>x.match(/^#?0*(\d+)(\/\d+)?$/)?.[1]).find(Boolean),name=w.filter(x=>!/^#?\d+(\/\d+)?$/.test(x)).join(' ');if(name)q.set('name',name);if(n)q.set('localId','eq:'+[...new Set([n,n.padStart(2,'0'),n.padStart(3,'0')])].join('|'));if(s)q.set('set.name',s)}
+ q.set('pagination:page',1);q.set('pagination:itemsPerPage',60);say('Buscando…');$('found').replaceChildren();
+ try{const R=await getJ('cards?'+q);if(me!=seq||!$('found'))return;const L=R.filter(x=>okPic(x.image));say(L.length?`${L.length}${R.length==60?' o más':''} con imagen. Toca la correcta.`:'No encontré cartas con imagen. Prueba otro nombre o pega un enlace.');
+  $('found').innerHTML=L.map(x=>`<button data-use="${id}" data-u="${esc(x.image)}/high.webp"><img src="${esc(x.image)}/low.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${esc(x.name)}</b><small>${esc(x.id)}</small></button>`).join('')}
+ catch{if(me==seq)say(self.claude?'Aquí Claude bloquea TCGdex. La búsqueda funciona al abrir el álbum en tu navegador o hosting.':'TCGdex no respondió. Revisa tu conexión e intenta otra vez.')}}
+async function useUrl(id,u){if(!/^https:\/\/[^\s"<>]+$/i.test(u))return say('El enlace debe empezar por https://');const old=CFG.map[id];CFG.map[id]=u;delete Fail[u];try{await saveCfg();draw();zoom(id);toast('Imagen cambiada')}catch{if(old)CFG.map[id]=old;else delete CFG.map[id];say('No se pudo guardar.')}}
+async function useAuto(id){const old=CFG.map[id];delete CFG.map[id];try{await saveCfg();draw();zoom(id)}catch{CFG.map[id]=old;say('No se pudo guardar.')}}
+/* ---------- copia de seguridad: pasa la colección entre Claude y tu sitio ---------- */
+const b64=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(b)});
+async function backup(){say('Preparando la copia…');const pics={};let miss=0;for(const id in F)try{pics[id]=await b64(L[id]?.blob||await(await fetch(F[id].url)).blob())}catch{miss++}
+ const q={},k={};for(const c of C){if(Q[c.id])q[c.id]=Q[c.id];if(K[c.id])k[c.id]=1}
+ const t=JSON.stringify({app:'album30',v:1,q,k,img:CFG,pics}),name='album-30-copia.json',end=`Copia lista.${miss?` ${miss} fotos no se pudieron incluir.`:''}`;
+ try{if(self.claude){const d=await self.claude.use('downloads');if(!d)throw 0;await d.save({filename:name,data:t})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}say(end)}
+ catch{say('No se guardó el archivo.')}}
+async function restore(f){let d;try{d=JSON.parse(await f.text())}catch{}if(d?.app!='album30'||!d.q)return say('Ese archivo no es una copia de este álbum.');
+ const ch={};for(const c of C){const n=Math.max(0,Math.min(99,Math.floor(Number(d.q[c.id])||0))),k=!n&&d.k?.[c.id]?1:0;if(n!=(Q[c.id]||0)||k!=(K[c.id]||0))ch[c.id]=[n,k]}
+ let n=0;for(const[id,u]of Object.entries(d.pics||{}))if(by[id]&&/^data:image\/[\w.+-]+;base64,/i.test(u))try{say(`Restaurando foto ${n+1}…`);await savePhoto(id,await shrink(toBlob(u)));n++}catch{}
+ if(d.img){setCfg(d.img);saveCfg().catch(()=>{});for(const r of document.querySelectorAll('[name=first]'))r.checked=r.value==CFG.first;if($('cfgUrl')){$('cfgUrl').value=CFG.base;$('cfgMap').value=Object.keys(CFG.map).length?JSON.stringify(CFG.map,null,1):''}}
+ put(ch,'Colección restaurada');cfgCount();dexInfo();say(`Listo: ${C.filter(q).length} cartas y ${n} fotos.`)}
+/* ---------- imágenes: foto propia (IndexedDB + copia en la cuenta) y fuente externa que configura el usuario ---------- */
+/* L = fotos en este dispositivo {url,blob,a}; R = copia en la cuenta {id de carta: id de archivo}; F = lo que se muestra */
+let R={};const L={},sending=new Set();
+const idb=new Promise(y=>{try{const o=indexedDB.open('album30',1);o.onupgradeneeded=()=>o.result.createObjectStore('fotos',{keyPath:'id'});o.onsuccess=()=>y(o.result);o.onerror=o.onblocked=()=>y(null)}catch{y(null)}});
+const store=async(mode,fn)=>{const d=await idb;if(!d)return null;return new Promise((y,n)=>{const t=d.transaction('fotos',mode),r=fn(t.objectStore('fotos'));t.oncomplete=()=>y(r.result??true);t.onerror=t.onabort=()=>n(t.error)})};
+const setL=(id,blob,a)=>{if(L[id])URL.revokeObjectURL(L[id].url);L[id]={blob,a,url:URL.createObjectURL(blob)}};
+const dropL=id=>{if(!L[id])return;URL.revokeObjectURL(L[id].url);delete L[id];store('readwrite',s=>s.delete(id)).catch(()=>{})};
+const mix=()=>{F={};for(const id in R)F[id]={url:'/_blob/'+R[id]};for(const id in L)F[id]={url:L[id].url}};
+async function savePhoto(id,blob){let kept=null;try{kept=await store('readwrite',s=>s.put({id,blob,a:null}))}catch{}
+ if(!kept&&!(assets&&db))throw Error();setL(id,blob,null);mix();upload()}
+/* sube de a una; si algo falla, queda pendiente y se reintenta al abrir */
+let upping=false;
+async function upload(){if(upping||!assets||!db)return;upping=true;
+ try{for(;;){const id=Object.keys(L).find(i=>!L[i].a);if(!id)break;const blob=L[id].blob,old=R[id];sending.add(id);
+   try{const a=await assets.upload(blob);if(L[id]?.blob!==blob){assets.delete(a.id).catch(()=>{});continue}
+    await db.doc('pics/'+id).set({a:a.id});if(L[id]?.blob!==blob)continue;L[id].a=R[id]=a.id;store('readwrite',s=>s.put({id,blob,a:a.id})).catch(()=>{});if(old&&old!=a.id)assets.delete(old).catch(()=>{})}
+   finally{sending.delete(id)}}}
+ catch{toast('Guardada en este celular. La copia en tu cuenta queda pendiente.')}
+ upping=false;cfgCount()}
+async function rmPic(id){const old=R[id];try{if(old&&db)await db.doc('pics/'+id).delete();delete R[id];dropL(id);mix();$('dlg').close();draw();toast('Foto quitada');if(old)assets?.delete(old).catch(()=>{})}catch{toast('No se pudo quitar la foto')}}
+const openDlg=()=>{if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+const askPic=id=>{pick=id;$('file').value='';$('file').click()};
+async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,720/Math.min(b.width,b.height),1600/Math.max(b.width,b.height)),v=document.createElement('canvas');v.width=Math.round(b.width*k);v.height=Math.round(b.height*k);const x=v.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,v.width,v.height);x.drawImage(b,0,0,v.width,v.height);return new Promise((y,n)=>v.toBlob(z=>z?y(z):n(Error()),'image/jpeg',.86))}
+const head=t=>`<div class="hd"><h2>${t}</h2><button class="x" data-close aria-label="Cerrar">×</button></div>`;
+let draft=null;
+const freeDraft=()=>{if(draft)URL.revokeObjectURL(draft.url);draft=null};
+$('file').onchange=async()=>{const f=$('file').files[0],id=pick;if(!f||!id)return;let b;try{b=await shrink(f)}catch{return toast('Esa imagen no se pudo abrir')}
+ freeDraft();draft={id,blob:b,url:URL.createObjectURL(b)};$('ct').dataset.pic=id;
+ $('ct').innerHTML=head(esc(label(by[id])))+`<img class="big fit" src="${draft.url}" alt="Vista previa de la foto"><div class="duo"><button class="btn go" data-savepic>${svg('ok')}Guardar foto</button><button class="btn" data-pic="${id}">Elegir otra</button></div>`;openDlg()};
+async function keepDraft(){if(!draft)return;const{id,blob}=draft;try{await savePhoto(id,blob);freeDraft();$('dlg').close();draw();toast('Foto guardada')}catch{toast('No se pudo guardar la foto')}}
+const from={mine:'Tu foto',dex:'Imagen de TCGdex',orig:'Imagen de la edición original en TCGdex; la reimpresión del 30 aniversario aún no tiene imagen allí',url:'Imagen del enlace que configuraste'};
+function zoom(id){const c=by[id],m=pickSrc(c);$('ct').dataset.pic=id;$('ct').innerHTML=head(esc(label(c)))+(m?`<img class="big" src="${esc(m.u)}" alt="${esc(label(c))}" referrerpolicy="no-referrer">`:`<div class="face own big">${draws(c)}</div>`)+`<p class="cap">${m?from[m.k]:blocked?'Claude bloquea las imágenes de otros sitios':'Sin imagen por ahora'}. ${esc(dexId(c))}</p><div class="duo"><button class="btn" data-pic="${id}">${svg('cam')}${F[id]?'Cambiar mi foto':'Poner mi foto'}</button><button class="btn" data-find="${id}">${svg('zoom')}Buscar otra imagen</button>${F[id]?`<button class="btn" data-rm="${id}">Quitar mi foto</button>`:''}</div>`;openDlg()}
+/* "27", "027.webp", "027-128", "05-30" (Pikachu), "4-102" (clásica), "R" (Mew RGB) → id de carta */
+function cardId(k){k=String(k).split(/[\\/](?=[^\\/]*\.\w+$)/).pop().trim().toLowerCase().replace(/\.(jpe?g|png|webp|gif|heic|avif)$/,'').replace(/^#/,'').replace(/ \(\d+\)$/,'');let m;
+ if(m=k.match(/^(?:mew)?([rgb])(?:[-_/ ]?rgb)?$/))return'mew'+m[1].toUpperCase();
+ if(m=k.match(/^c?0*(\d+)[-_/ ]0*(\d+)$/)){const n=+m[1];if(m[2]=='30')return n>0&&n<31?String(n+22).padStart(3,'0'):null;const id=m[2]=='128'?String(n).padStart(3,'0'):`c${n}-${m[2]}`;return by[id]?id:null}
+ if(m=k.match(/^0*(\d+)$/)){const id=m[1].padStart(3,'0');return by[id]?id:null}return null}
+async function many(files){let n=0,bad=0;for(const f of files){toast(`Guardando ${n+bad+1} de ${files.length}…`);const id=cardId(f.name);if(!id){bad++;continue}try{await savePhoto(id,await shrink(f));n++}catch{bad++}}
+ draw();cfgCount();say(`${n} ${n==1?'foto guardada':'fotos guardadas'}.`+(bad?` ${bad} sin guardar: revisa que el nombre sea el número de la carta.`:''));$('toast').hidden=true}
+$('files').onchange=()=>{const f=[...$('files').files];$('files').value='';if(f.length)many(f)};
+/* fuente externa */
+const cleanMap=m=>Object.fromEntries(Object.entries(m||{}).filter(([k,v])=>by[k]&&typeof v=='string'&&/^https:\/\//i.test(v)));
+function setCfg(d){CFG={base:typeof d?.base=='string'&&/^https:\/\//i.test(d.base)?d.base:'',map:cleanMap(d?.map),first:d?.v==2&&d.first=='mine'?'mine':'src',v:2};for(const k in Fail)delete Fail[k];for(const k in Loaded)delete Loaded[k];for(const k in Err)delete Err[k];blocked=false}
+async function saveCfg(){mem.set('album30-img',CFG);if(db)await db.doc('meta/images').set(CFG)}
+const say=t=>{const e=$('cfgMsg');if(e){e.textContent=t;e.hidden=!t;if(t)e.scrollIntoView({block:'nearest'})}else toast(t)};
+const cfgCount=()=>{const e=$('cfgN');if(!e)return;const n=Object.keys(F).length,w=Object.keys(L).filter(i=>!L[i].a).length;e.textContent=`${n} ${n==1?'foto guardada':'fotos guardadas'}`+(db&&assets&&w?`, ${w} por copiar a tu cuenta`:'')};
+function config(v){$('ct').dataset.pic='cfg';const t=v?.map??(Object.keys(CFG.map).length?JSON.stringify(CFG.map,null,1):'');
+ $('ct').innerHTML=head('Imágenes')+`<section class="shop f"><h3>Automáticas</h3><p id="dexN"></p><fieldset><legend>Mostrar primero</legend><label><input type="radio" name="first" value="src">Imagen automática</label><label><input type="radio" name="first" value="mine">Mi foto</label></fieldset><button class="btn" data-dex>Volver a consultar TCGdex</button></section>
+<p id="cfgMsg" role="status" hidden></p>
+<section class="shop f"><h3>Mis fotos</h3><p id="cfgN"></p><p class="mut">Nombra cada archivo con su número: 027.jpg, 4-102.jpg</p><button class="btn" data-many>${svg('cam')}Elegir varias fotos</button></section>
+<section class="shop f"><h3>Copia de seguridad</h3><p class="mut">Lleva tus cartas, carrito y fotos entre Claude y tu sitio.</p><div class="duo"><button class="btn" data-backup>Guardar copia</button><button class="btn" data-restore>Restaurar copia</button></div></section>
+<section class="shop f"><h3>Otra fuente</h3><p class="mut">Se usa cuando TCGdex no tiene la carta. Un enlace del JSON manda sobre TCGdex.</p>
+<label for="cfgUrl">URL base</label><input id="cfgUrl" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://ejemplo.com/cartas/{numero}.webp"><p class="mut">{numero} es 027 en el set, 4-102 en clásicas y R, G o B en Mew RGB.</p>
+<label for="cfgMap">JSON por número</label><textarea id="cfgMap" rows="4" autocapitalize="off" spellcheck="false" placeholder='{"027": "https://…/027.webp"}'></textarea><button class="btn" data-json>Abrir archivo JSON</button>
+<div class="duo"><button class="btn go" data-savecfg>Guardar y probar</button><button class="btn" data-nocfg>Quitar fuente</button></div></section>`;
+ $('cfgUrl').value=v?.url??CFG.base;$('cfgMap').value=t;document.querySelector(`[name=first][value=${(v?.first??CFG.first)=='src'?'src':'mine'}]`).checked=true;cfgCount();dexInfo();for(const r of document.querySelectorAll('[name=first]'))r.onchange=async()=>{CFG.first=r.value;draw();try{await saveCfg()}catch{say('No se pudo guardar el cambio.')}};openDlg()}
+const vals=()=>$('dlg').open&&$('cfgUrl')?{url:$('cfgUrl').value,map:$('cfgMap').value.length<2e5?$('cfgMap').value:'',first:document.querySelector('[name=first]:checked')?.value}:null;
+/* acepta {"027":"url"}, {"027":{"url":"…"}} o [{"numero":"027","url":"…"}] */
+function readMap(t){const j=JSON.parse(t),u=v=>typeof v=='string'?v:v?.url??v?.imagen??v?.image,E=Array.isArray(j)?j.map(o=>[o?.numero??o?.number,u(o)]):Object.entries(j).map(([k,v])=>[k,u(v)]),out={links:{},data:[],bad:0};
+ for(const[k,v]of E){const id=cardId(k);if(id&&/^https:\/\//i.test(v))out.links[id]=v;else if(id&&/^data:image\/[\w.+-]+;base64,/i.test(v))out.data.push([id,v]);else out.bad++}return out}
+const toBlob=d=>{const[h,b]=d.split(','),s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:h.slice(5).split(';')[0]})};
+const probe=u=>new Promise(y=>{const i=new Image,t=setTimeout(()=>y(false),12000);i.referrerPolicy='no-referrer';i.onload=()=>{clearTimeout(t);y(true)};i.onerror=()=>{clearTimeout(t);y(false)};i.src=u});
+async function applyCfg(){let url=$('cfgUrl').value.trim(),txt=$('cfgMap').value.trim();const first=document.querySelector('[name=first]:checked').value;
+ if(url&&!/^https:\/\/[^\s]+$/i.test(url))return say('La URL debe empezar por https://');
+ if(/\.json(\?|$)/i.test(url)){say('Leyendo el JSON…');try{const r=await fetch(url);if(!r.ok)throw 0;txt=await r.text();url=''}catch{return say('No se pudo leer ese JSON desde aquí. Descárgalo y usa “Abrir archivo JSON”.')}}
+ if(url&&!url.includes('{numero}'))url=url.replace(/\/*$/,'/')+'{numero}.webp';
+ let m={links:{},data:[],bad:0};if(txt)try{m=readMap(txt)}catch{return say('El JSON tiene un error de formato. Revisa comillas y comas.')}
+ setCfg({v:2,base:url,map:m.links,first});let n=0;for(const[id,d]of m.data)try{say(`Guardando ${n+1} de ${m.data.length}…`);await savePhoto(id,await shrink(toBlob(d)));n++}catch{m.bad++}
+ if(n){$('cfgMap')&&($('cfgMap').value=Object.keys(m.links).length?JSON.stringify(m.links,null,1):'')}if($('cfgUrl'))$('cfgUrl').value=url;
+ let ok=true;try{await saveCfg()}catch{ok=false}draw();cfgCount();
+ const mine=c=>CFG.map[c.id]||(CFG.base&&CFG.base.replaceAll('{numero}',num(c))),T=C.filter(mine).slice(0,3);let good=0;const extra=(n?`${n} ${n==1?'imagen guardada':'imágenes guardadas'} del JSON. `:'')+(m.bad?`${m.bad} sin número o enlace válido. `:'')+(ok?'':'No se pudo guardar la configuración en tu cuenta. ');
+ if(T.length){say('Probando…');for(const c of T)good+=await probe(mine(c))?1:0}
+ say(extra+(!T.length?(n?'':'No hay fuente configurada.'):blocked?'Fuente guardada, pero aquí está bloqueada: se ven tus fotos o la ilustración.':good==T.length?'La fuente funciona.':good?`Cargaron ${good} de ${T.length} de prueba. Donde falte, se ve tu foto o la ilustración.`:`No cargó ninguna. Revisa este enlace: ${mine(T[0])}`))}
+$('back').onchange=()=>{const f=$('back').files[0];$('back').value='';if(f)restore(f)};
+$('json').onchange=async()=>{const f=$('json').files[0];$('json').value='';if(!f||!$('cfgMap'))return;$('cfgMap').value=await f.text();say('Archivo listo. Toca “Guardar y probar”.')};
+/* si una imagen externa falla, se pasa a la foto propia o a la ilustración */
+let again;const redraw=()=>{clearTimeout(again);again=setTimeout(draw,120)};
+document.addEventListener('securitypolicyviolation',e=>{if(/^img-src/.test(e.effectiveDirective)&&!blocked){blocked=true;dexInfo();redraw()}});
+const Err={};
+document.addEventListener('error',e=>{const i=e.target,u=i.dataset?.x&&i.getAttribute('src');if(!u)return;if(!blocked&&!Err[u]){Err[u]=1;setTimeout(()=>{i.src=u},1500);return}Fail[u]=1;i.remove();redraw()},true);
+document.addEventListener('load',e=>{const i=e.target;if(i.dataset?.x){Loaded[i.getAttribute('src')]=1;i.classList.add('ok')}},true);
+addEventListener('online',()=>{for(const u in Fail){delete Fail[u];delete Err[u]}loadDex();redraw()});
+/* ---------- conexión ---------- */
+async function start(h){setS(mem.get('album30-ui4'));setS(h?.S);$('q').value=S.q;draw();
+ const msg=t=>{if(!ready)$('grid').innerHTML=`<p class="empty">${t}</p>`},slow=setTimeout(()=>msg('Está tardando. Revisa tu conexión.'),10000);
+ try{db=await self.claude?.use?.('db')}catch{}
+ setCfg(mem.get('album30-img'));
+ try{for(const x of await store('readonly',o=>o.getAll())||[])if(by[x.id]&&x.blob)setL(x.id,x.blob,x.a);mix()}catch{}
+ if(h?.cfg)config(h.cfg);
+ if(!db){clearTimeout(slow);let seed={};try{seed=JSON.parse($('seed')?.textContent||'{}')}catch{}const had=mem.get('album30-q');Q=had||seed.q||{};K=(had?mem.get('album30-k'):seed.k)||{};if(!had&&seed.q){mem.set('album30-q',Q);mem.set('album30-k',K)}ready=true;loadDex();return draw()}
+ db.collection('cards').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(slow);const n={},k={};s.docs.forEach(d=>{const x=d.data(),v=Number(x.q);if(!by[d.id])return;if(v>0)n[d.id]=Math.min(99,Math.floor(v));if(x.c)k[d.id]=1});for(const id in busy){n[id]=Q[id];k[id]=K[id]}Q=n;K=k;ready=true;draw()},()=>{clearTimeout(slow);msg('No se pudo abrir. Vuelve a cargar.')});
+ loadDex();
+ self.claude.use('assets').then(a=>{assets=a;if(a)upload()},()=>{});
+ db.doc('meta/images').onSnapshot(s=>{if(!s.exists)return;const d=s.data();if(JSON.stringify([d.base||'',d.v==2&&d.first=='mine'?'mine':'src',Object.entries(d.map||{}).sort()])==JSON.stringify([CFG.base,CFG.first,Object.entries(CFG.map).sort()]))return;setCfg(d);mem.set('album30-img',CFG);dexInfo();draw()},()=>{});
+ db.collection('pics').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const n={};s.docs.forEach(d=>{const a=d.data().a;if(by[d.id]&&typeof a=='string'&&/^[\w-]+$/.test(a))n[d.id]=a});R=n;for(const id in L)if(L[id].a&&R[id]&&L[id].a!=R[id]&&!sending.has(id))dropL(id);mix();draw()},()=>{});
+ db.doc('meta/prices').onSnapshot(s=>{const d=s.exists&&s.data();if(!d||!/^\d{4}-\d\d-\d\d$/.test(d.shopDate)||d.shopDate<base.shopDate)return;const num=(o,f)=>o?Object.fromEntries(Object.entries(o).filter(([k,v])=>by[k]&&Number(v)>0).map(([k,v])=>[k,Number(v)])):f;P={shopDate:d.shopDate,trm:Number(d.trm)||base.trm,usd:{...base.usd,...num(d.usd,{})},cop:num(d.cop,base.cop),php:num(d.php,base.php)};draw()},()=>{});
+}
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({S,cfg:vals()}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
