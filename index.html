@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<meta name="theme-color" content="#121620">
 <title>Mi Álbum 30° Aniversario</title>
-<meta name="claude:search" content="Álbum oscuro y dorado para completar las 191 cartas Pokémon del 30 aniversario (30th Celebration). Las que ya se tienen brillan a color con marca verde y precio de mercado; las que faltan se ven apagadas, con precio de tienda en Colombia, envío y botón para añadir al carrito. Las imágenes de las cartas se enlazan desde TCGdex cuando el navegador lo permite, con paisajes originales por tipo como respaldo, y se puede poner foto propia a cada carta, cargar varias por número o configurar una fuente de imágenes por URL o JSON. También: checklist, carrito, lista de compras, rastreador de colección TCG.">
+<meta name="claude:search" content="Álbum oscuro y dorado para completar las 191 cartas Pokémon del 30 aniversario (30th Celebration). Las que ya se tienen brillan a color con marca verde y precio de mercado; las que faltan se ven apagadas, con el mejor precio entre tiendas de Colombia y ofertas anotadas de Marketplace, envío y botón para añadir al carrito. Las imágenes de las cartas se enlazan desde TCGdex cuando el navegador lo permite, con paisajes originales por tipo como respaldo, y se puede poner foto propia a cada carta, cargar varias por número o configurar una fuente de imágenes por URL o JSON. También: checklist, carrito, lista de compras, rastreador de colección TCG.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Kanit:ital,wght@0,600;0,700;1,700&display=swap">
 <style>
@@ -83,7 +86,9 @@ form.f{display:grid}
 .cam{position:absolute;right:0;bottom:0;width:48px;height:48px;border:0;background:none;padding:7px;display:grid;place-items:center}
 .cam .i{width:34px;height:34px;padding:7px;border-radius:50%;background:#121620d0;stroke-width:2.2}
 .card h3{font:700 16px/1.2 Figtree,sans-serif;margin-top:10px}.card h3 b{color:var(--gold);font-weight:800}
-.price{margin:3px 0 10px;line-height:1.25}.price .num{font-size:21px}.price small{font-size:13px;color:var(--mut);display:block}
+.price{margin:0 0 8px;padding:3px 0 5px;line-height:1.25;border:0;background:none;text-align:left;width:100%;color:inherit;font:inherit}.price small{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.pl{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--p2)}.pl span{flex:1}.pl b{display:block;line-height:1.2}.pl small{color:var(--mut);font-size:14px}.pl em{font-style:normal;font-size:13px;background:var(--ok);color:#04220f;border-radius:7px;padding:2px 7px;white-space:nowrap}.pl strong{font-size:18px;white-space:nowrap}.pl .mini{color:var(--cy);font-weight:700;padding:12px 4px;text-underline-offset:3px}.pl .x{width:40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:13px;background:var(--p1);color:inherit;font:inherit;padding:0 10px}.price .num{font-size:21px}.price small{font-size:13px;color:var(--mut);display:block}
 .add,.have{width:100%;border-radius:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 6px;font-size:15px;line-height:1.1}
 .add{margin-top:auto;border:0;background:var(--gold);color:var(--deep)}.in .add{background:none;color:var(--cy);box-shadow:inset 0 0 0 2px var(--cy)}
 .have{border:0;background:none;color:var(--ok);min-height:44px}
@@ -181,7 +186,7 @@ const php=`47 4000 pikachu-16|51 3000 pikachu-14|48 4000 pikachu-15|41 3000|43 3
 P.php={};php.forEach(s=>{const[n,p,h]=s.split(' '),c=C[n-1];P.php[c.id]=+p;c.url2='https://www.phptcg.com/products/'+(h||`${slug(c.en)}-${c.id}-128-holo-nm-30th-celebration`)});
 const vid={'027':'68751905161367','030':'68847614853271','045':'68847610331287','046':'68751907192983'};
 /* envío: TCG Colombia, nacional; PHP TCG, nacional 20.000 + 3.000 de servicio */
-const SH=[{k:'cop',name:'TCG Colombia',ship:20000,url:c=>c.url,wa:'573002545449'},{k:'php',name:'PHP TCG',ship:23000,url:c=>c.url2,wa:'573114799449'}];
+const SH=[{k:'cop',name:'TCG Colombia',ship:20000,url:c=>c.url,wa:'573002545449'},{k:'php',name:'PHP TCG',ship:23000,url:c=>c.url2,wa:'573114799449'},{k:'nick',name:'La Cueva de Nick',ship:12000,free:200000,url:()=>''}];P.nick={};P.eur={};
 /* ---------- ilustraciones propias: un paisaje por tipo, con variaciones ---------- */
 /* a = luz, b = medio, d = oscuro */
 const pal={pl:['#cdf58c','#3f9e4a','#0d3326'],fu:['#ffd27a','#f0592b','#46101f'],ag:['#b5efff','#2f8be0','#0b2a5e'],ra:['#fff0a0','#f0a917','#55260a'],ps:['#f6ccff','#9b52db','#2a1060'],lu:['#f9d3a0','#c4682f','#421e10'],os:['#c5d2ea','#4a5f88','#10172f'],me:['#f0f6fa','#8499aa','#22303e'],dr:['#ffe79f','#c08f1f','#33245a'],no:['#ffffff','#b9a78f','#4a3f58'],en:['#cffaee','#2ca88f','#0a393f']};
@@ -207,8 +212,8 @@ const sts=[['all','Todas',()=>true],['have','Tengo',c=>q(c)>0],['miss','Faltan',
 let Q={},K={},db=null,ready=false,S={sec:'all',st:'all',q:'',d:0},F={},assets=null,pick=null,CFG={v:2,base:'',map:{},first:'src'},blocked=false;const Fail={},Loaded={};
 const setS=o=>{if(secs.some(s=>s[0]==o?.sec))S.sec=o.sec;if(sts.some(s=>s[0]==o?.st))S.st=o.st;if(typeof o?.q=='string')S.q=o.q;if(o&&'d'in o)S.d=o.d?1:0};
 const q=c=>Q[c.id]||0, inC=c=>!!K[c.id]&&!q(c), cop=v=>'$'+new Intl.NumberFormat('es-CO').format(Math.round(v/100)*100);
-/* mejor oferta de una carta suelta: precio + envío más barato */
-const best=c=>SH.filter(s=>P[s.k][c.id]).map(s=>({s,p:P[s.k][c.id]})).sort((a,b)=>a.p+a.s.ship-b.p-b.s.ship)[0], ref=c=>P.usd[c.id]*P.trm;
+/* mejor oferta de una carta suelta: precio + envío más barato, tiendas y ofertas anotadas */
+const best=c=>[...SH.filter(s=>P[s.k][c.id]).map(s=>({s,p:P[s.k][c.id]})),...(O[c.id]||[]).map(o=>({s:offShop(o),p:o.p}))].sort((a,b)=>a.p+a.s.ship-b.p-b.s.ship)[0], ref=c=>P.usd[c.id]*P.trm;
 const label=c=>(c.k?'Pikachu '+c.big:c.name+' '+c.no);
 const market=c=>'https://www.facebook.com/marketplace/search/?query='+encodeURIComponent(c.en.replace(/\W+/g,' ')+' 30 aniversario');
 const ico={cam:'<path d="M3 8h4l2-3h6l2 3h4v11H3zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z"/>',zoom:'<path d="M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM20 20l-4.800-4.800"/>',cart:'<path d="M2 4h3l3 11h10l3-8H7M9 20h.01M17 20h.01"/>',ok:'<path d="M4 13l5 5L20 6"/>',copy:'<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>'};
@@ -218,10 +223,10 @@ const num=c=>c.id[0]=='c'?c.id.slice(1):c.id.startsWith('mew')?c.id[3]:c.id;
 const pickSrc=c=>{const e=auto(c)[0],m=F[c.id]?{u:F[c.id].url,k:'mine'}:null;return CFG.first=='src'?e||m:m||e};
 const art=c=>{const m=pickSrc(c);return(m&&!m.x?'':draws(c))+(m?`<img src="${esc(m.u)}" alt="" loading="lazy" decoding="async"${m.x?` data-x="${c.id}" class="x1${Loaded[m.u]?' ok':''}" referrerpolicy="no-referrer"`:' class="ok"'}>`+(m.k=='orig'?'<span class="ed">Edición original</span>':''):'')+`<span class="no">${c.big}${c.k?'<small>/30</small>':''}</span>`};
 /* reparte el carrito entre tiendas: primero cubre más cartas, luego el total más barato con envío */
-function plan(){const L=C.filter(inC);let win=null;
- for(let m=0;m<1<<SH.length;m++){const use=SH.filter((_,i)=>m>>i&1),g=use.map(s=>({s,items:[],sub:0}));let n=0;
-  for(const c of L){let b=null;for(const x of g){const p=P[x.s.k][c.id];if(p&&(!b||p<b.p))b={x,p}}if(b){b.x.items.push(c);b.x.sub+=b.p;n++}}
-  const G=g.filter(x=>x.items.length),sub=G.reduce((a,x)=>a+x.sub,0),ship=G.reduce((a,x)=>a+x.s.ship,0),tot=sub+ship;
+function plan(){const L=C.filter(inC),of=L.map(topOff);let win=null;
+ for(let m=0;m<1<<SH.length;m++){const g=SH.filter((_,i)=>m>>i&1).map(s=>({s,items:[],sub:0})),x={};let n=0;
+  L.forEach((c,i)=>{let b=null;for(const y of g){const p=P[y.s.k][c.id];if(p&&(!b||p<b.p))b={x:y,p}}const o=of[i];if(o&&(!b||o.p+o.ship<b.p)){const s=offShop(o),y=x[s.k]??={s,items:[],sub:0};if(o.ship>y.s.ship)y.s=s;b={x:y,p:o.p}}if(b){b.x.items.push(c);b.x.sub+=b.p;n++}});
+  const G=[...g,...Object.values(x)].filter(y=>y.items.length);for(const y of G)y.ship=y.s.free&&y.sub>=y.s.free?0:y.s.ship;const sub=G.reduce((a,y)=>a+y.sub,0),ship=G.reduce((a,y)=>a+y.ship,0),tot=sub+ship;
   if(!win||n>win.n||(n==win.n&&tot<win.tot))win={n,sub,ship,tot,G}}
  win.none=L.filter(c=>!best(c));win.all=L;return win}
 const tiles={},heads={};
@@ -229,8 +234,8 @@ const tile=c=>{const o=q(c),i=inC(c),b=best(c),l=esc(label(c));
  const pill=o?svg('ok')+'TENGO':i?svg('cart')+'<span class="lg">EN </span>CARRITO':'FALTA';
  const cam=`<button class="cam" data-pic="${c.id}" aria-label="${F[c.id]?'Cambiar':'Poner'} foto de ${l}">${svg('cam')}</button>`+`<button class="cam z" data-zoom="${c.id}" aria-label="Ampliar ${l}">${svg('zoom')}</button>`;
  return`<div class="shot"><button class="face" ${o?`data-off="${c.id}" aria-label="Desmarcar ${l}"`:`data-cart="${c.id}" aria-label="${i?'Quitar del carrito':'Añadir al carrito'}: ${l}"`}>${art(c)}<span class="pill">${pill}</span></button>${cam}</div>
-<h3><b>#${esc(c.no)}</b> ${esc(c.name)}</h3>`+(o?`<div class="price"><span class="num">${cop(ref(c))}</span><small>precio de mercado</small></div><div class="step"><button data-id="${c.id}" data-d="-1" aria-label="Quitar una ${l}">−</button><span>${o}</span><button data-id="${c.id}" data-d="1" aria-label="Sumar una ${l}">+</button></div>`
- :`<div class="price"><span class="num">${b?cop(b.p):'≈ '+cop(ref(c))}</span><small>${b?`+ ${cop(b.s.ship)} envío`:'+ envío, sin tienda aún'}</small></div><button class="add" data-cart="${c.id}" aria-pressed="${i}">${svg(i?'ok':'cart')}${i?'<span>En carrito</span>':'<span class="lg">Añadir al carrito</span><span class="sm">Carrito</span>'}</button><button class="have" data-id="${c.id}" data-d="1" aria-label="Ya tengo ${l}">${svg('ok')}<span>La tengo</span></button>`)};
+<h3><b>#${esc(c.no)}</b> ${esc(c.name)}</h3>`+(o?`<button class="price" data-pr="${c.id}" aria-label="Comparar precios de ${l}"><span class="num">${cop(ref(c))}</span><small>precio de mercado</small></button><div class="step"><button data-id="${c.id}" data-d="-1" aria-label="Quitar una ${l}">−</button><span>${o}</span><button data-id="${c.id}" data-d="1" aria-label="Sumar una ${l}">+</button></div>`
+ :`<button class="price" data-pr="${c.id}" aria-label="Comparar precios de ${l}"><span class="num">${b?cop(b.p):'≈ '+cop(ref(c))}</span><small>${b?(b.s.ship?`+ ${cop(b.s.ship)} envío`:'sin envío')+`<br>${esc(b.s.of?b.s.of.src:b.s.name)}`:'+ envío, sin tienda aún'}</small></button><button class="add" data-cart="${c.id}" aria-pressed="${i}">${svg(i?'ok':'cart')}${i?'<span>En carrito</span>':'<span class="lg">Añadir al carrito</span><span class="sm">Carrito</span>'}</button><button class="have" data-id="${c.id}" data-d="1" aria-label="Ya tengo ${l}">${svg('ok')}<span>La tengo</span></button>`)};
 function draw(){
  const have=C.filter(q).length,pc=Math.round(have/C.length*100),sec=secs.find(s=>s[0]==S.sec),pool=C.filter(sec[2]);
  $('score').textContent=ready?`Colección: ${have} / ${C.length} cartas`:'Colección';$('pct').textContent=ready?pc+'%':'';
@@ -250,17 +255,17 @@ function draw(){
  $('act').hidden=!ready||(S.st=='miss'?!out.length||!!w:S.st!='dup'||!L.length);
  $('act').textContent=S.st=='dup'?'Copiar lista para cambiar':`Añadir ${out.length} al carrito`;
  const p=plan();$('bar').hidden=!p.all.length;$('barT').textContent=`${p.all.length} ${p.all.length==1?'carta':'cartas'}${p.n?' • '+cop(p.sub):''}`;$('barP').textContent=p.n?`+ ${cop(p.ship)} envío`:'Precio por confirmar';
- $('src').textContent=`Precios del ${P.shopDate.split('-').reverse().join('/')}. El envío se paga una vez por tienda. “≈” es el precio de mercado en EE. UU.`+(ready&&!db?' Se guarda solo en este navegador.':'');
+ $('src').textContent=`Precios del ${P.shopDate.split('-').reverse().join('/')}. El envío se paga una vez por tienda. Toca un precio para comparar. “≈” es el precio de mercado en EE. UU.`+(ready&&!db?' Se guarda solo en este navegador.':'');
  if($('dlg').open&&!$('ct').dataset.pic)p.all.length?cart(p):$('dlg').close();
 }
 const row=(c,price,url,t)=>`<div class="row"><div class="face own">${art(c)}</div><span><b>${esc(c.name)} ${c.k?c.big+'/30':'#'+esc(c.no)}</b><a href="${esc(url)}" target="_blank" rel="noopener">${t}</a></span><strong>${price}</strong><button class="x" data-cart="${c.id}" aria-label="Quitar ${esc(label(c))}">×</button></div>`;
 const wa=(n,L)=>`https://wa.me/${n}?text=${encodeURIComponent('Hola, quiero estas cartas del 30 aniversario (30th Celebration): '+L.map(c=>`${c.name} ${c.no}`).join(', ')+'. ¿Las tienen? ¿Cuánto es con envío?')}`;
 function cart(p){delete $('ct').dataset.pic;
  $('ct').innerHTML=`<div class="hd"><h2>Carrito</h2><button class="x" data-close aria-label="Cerrar">×</button></div>`+
- p.G.map(({s,items})=>{const one=s.k=='php'&&items.every(c=>vid[c.id]);return`<section class="shop"><h3>${s.name}</h3>${items.map(c=>row(c,cop(P[s.k][c.id]),s.url(c)||market(c),'Ver oferta')).join('')}<div class="sum"><span>Envío</span><b>${cop(s.ship)}</b></div><a class="btn go" target="_blank" rel="noopener" href="${one?'https://www.phptcg.com/cart/'+items.map(c=>vid[c.id]+':1').join(','):wa(s.wa,items)}">${one?'Comprar':'Pedir por WhatsApp'}</a></section>`}).join('')+
+ p.G.map(({s,items,ship})=>{const v=items.map(c=>V[s.k]?.[c.id]||(s.k=='php'&&vid[c.id])),one=!s.of&&HOST[s.k]&&v.every(Boolean),o=s.of&&shopUrl(s,items[0]);return`<section class="shop"><h3>${esc(s.name)}</h3>${items.map(c=>row(c,cop(priceAt(s,c)),shopUrl(s,c)||fb(word(c)),s.of?(shopUrl(s,c)?'Ver anuncio':'Buscar en Marketplace'):'Ver oferta')).join('')}<div class="sum"><span>Envío</span><b>${ship?cop(ship):'Gratis'}</b></div>${one?`<a class="btn go" target="_blank" rel="noopener" href="${HOST[s.k]}cart/${v.map(x=>x+':1').join(',')}">Comprar en la tienda</a>`:s.wa?`<a class="btn go" target="_blank" rel="noopener" href="${wa(s.wa,items)}">Pedir por WhatsApp</a>`:o?`<a class="btn go" target="_blank" rel="noopener" href="${esc(o)}">Abrir el anuncio</a>`:''}</section>`}).join('')+
  (p.none.length?`<section class="shop"><h3>Sin tienda por ahora</h3>${p.none.map(c=>row(c,'≈ '+cop(ref(c)),market(c),'Buscar en Marketplace')).join('')}<a class="btn" target="_blank" rel="noopener" href="${wa(SH[1].wa,p.none)}">Preguntar a PHP TCG</a></section>`:'')+
  (p.n?`<div class="tot"><span>Cartas</span><b>${cop(p.sub)}</b><span>Envío</span><b>${cop(p.ship)}</b><strong>Total</strong><b class="num">${cop(p.tot)}</b></div>`:'')+`<div class="duo"><button class="btn" data-copy>${svg('copy')}Copiar lista de compras</button><button class="btn" data-got>${svg('ok')}Ya me llegaron</button></div>`}
-const listText=p=>['Lista de compras, 30° Aniversario',...p.G.map(({s,items})=>`${s.name} (envío ${cop(s.ship)})\n`+items.map(c=>`• ${label(c)}${c.k?' ('+c.no+')':''}: ${cop(P[s.k][c.id])}`).join('\n')),...(p.none.length?['Por conseguir\n'+p.none.map(c=>`• ${label(c)}: ≈ ${cop(ref(c))}`).join('\n')]:[]),...(p.n?[`Total con envío: ${cop(p.tot)}`]:[])].join('\n\n');
+const listText=p=>['Lista de compras, 30° Aniversario',...p.G.map(({s,items,ship})=>`${s.name} (envío ${cop(ship)})\n`+items.map(c=>`• ${label(c)}${c.k?' ('+c.no+')':''}: ${cop(priceAt(s,c))}`).join('\n')),...(p.none.length?['Por conseguir\n'+p.none.map(c=>`• ${label(c)}: ≈ ${cop(ref(c))}`).join('\n')]:[]),...(p.n?[`Total con envío: ${cop(p.tot)}`]:[])].join('\n\n');
 const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Lista copiada'),()=>toast('No se pudo copiar'));
 /* ---------- guardar ---------- */
 const busy={};let tt,undo;
@@ -269,12 +274,13 @@ function push(id){if(!db){mem.set('album30-q',Q);mem.set('album30-k',K);return}i
 /* de a pocas a la vez, con reintentos, para que agregar cien cartas no se pase del límite */
 async function work(){run++;while(wait.length){const id=wait.shift();let n=0;for(;;){busy[id]=1;try{await db.doc('cards/'+id).set({q:Q[id]||0,c:K[id]?1:0});n=0;if(busy[id]!=2)break}catch{if(++n>4){toast('No se guardó todo. Intenta otra vez.');break}await new Promise(r=>setTimeout(r,700*2**n))}}delete busy[id]}run--}
 function put(ch,msg){if(!ready)return;const old={};for(const id in ch){old[id]=[Q[id]||0,K[id]||0];const[n,k]=ch[id];Q[id]=Math.max(0,Math.min(99,n));K[id]=Q[id]?0:k}draw();for(const id in ch)push(id);msg?toast(msg,()=>put(old)):$('toast').hidden=true}
-function toast(t,u){clearTimeout(tt);undo=u;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!u;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,4000)}
+$('dlg').addEventListener('close',()=>document.body.append($('toast')));
+function toast(t,u){clearTimeout(tt);($('dlg').open?$('dlg'):document.body).append($('toast'));undo=u;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!u;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,4000)}
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo&&undo()};
 const ui=()=>{mem.set('album30-ui4',{sec:S.sec,st:S.st,d:S.d});draw()};
 addEventListener('click',e=>{const b=e.target.closest('button');if(e.target==$('dlg'))return $('dlg').close();if(!b)return;const d=b.dataset;
  if('close'in d)$('dlg').close();
- else if(d.pic)askPic(d.pic);else if(d.zoom)zoom(d.zoom);else if(d.rm)rmPic(d.rm);else if('savepic'in d)keepDraft();else if(d.find)finder(d.find);else if(d.use)useUrl(d.use,d.u);else if(d.useurl)useUrl(d.useurl,$('fu').value.trim());else if(d.auto)useAuto(d.auto);
+ else if(d.pic)askPic(d.pic);else if(d.zoom)zoom(d.zoom);else if(d.rm)rmPic(d.rm);else if('savepic'in d)keepDraft();else if(d.pr)prices(d.pr);else if(d.offnew)offer(d.offnew);else if(d.offdel)offDel(d.offdel,d.i);else if(d.find)finder(d.find);else if(d.use)useUrl(d.use,d.u);else if(d.useurl)useUrl(d.useurl,$('fu').value.trim());else if(d.auto)useAuto(d.auto);
  else if('dex'in d){blocked=false;for(const u in Fail){delete Fail[u];delete Err[u]}dexState='Consultando TCGdex…';D={};dexInfo();loadDex(true)}else if('backup'in d)backup();else if('restore'in d)$('back').click();else if(b.id=='noteX'){mem.set('album30-note',1);$('note').hidden=true}
  else if('many'in d)$('files').click();else if('json'in d)$('json').click();else if('savecfg'in d)applyCfg();
  else if('nocfg'in d){setCfg({v:2,first:CFG.first});$('cfgUrl').value=$('cfgMap').value='';saveCfg().then(()=>say('Fuente quitada. Tus fotos siguen guardadas.'),()=>say('No se pudo guardar el cambio.'));draw()}
@@ -290,6 +296,44 @@ addEventListener('click',e=>{const b=e.target.closest('button');if(e.target==$('
  else if(b.id=='act'){if(S.st=='dup'){const m=C.filter(c=>c.k&&!q(c)).map(c=>c.big),t='Hola, tengo repetidas del 30 aniversario para cambiar: '+C.filter(c=>q(c)>1).map(c=>label(c)+(q(c)>2?` (${q(c)-1})`:'')).join(', ')+'.'+(m.length?` Busco Pikachu ${m.join(', ')}.`:'');copy(t)}
   else{const ch={};const f=secs.find(s=>s[0]==S.sec)[2];C.filter(c=>f(c)&&!q(c)&&!K[c.id]&&best(c)).forEach(c=>ch[c.id]=[0,1]);put(ch,Object.keys(ch).length+' al carrito')}}});
 $('q').oninput=e=>{S.q=e.target.value;draw()};
+/* ---------- precios: tiendas de Colombia, TCGplayer, Cardmarket y ofertas anotadas (Marketplace y otras) ---------- */
+let O={};const U={},V={},HOST={cop:'https://tcgcolombia.com/',php:'https://www.phptcg.com/',nick:'https://lacuevadenick.com/'};
+const nums=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>by[k]&&Number(v)>0).map(([k,v])=>[k,Number(v)]));
+function usePrices(d){if(!d||!/^\d{4}-\d\d-\d\d$/.test(d.date)||d.date<base.shopDate)return false;const N={...P,shopDate:d.date,trm:Number(d.trm)>1000?Number(d.trm):P.trm,eurusd:Number(d.eurusd)||1.15,usd:{...base.usd,...nums(d.usd)},eur:nums(d.eur)};
+ for(const s of SH){const it=d.shops?.[s.k]?.items;if(!it)continue;N[s.k]={};U[s.k]={};V[s.k]={};for(const[k,a]of Object.entries(it))if(by[k]&&Array.isArray(a)&&Number(a[0])>0){N[s.k][k]=Number(a[0]);if(String(a[1]).startsWith(HOST[s.k]))U[s.k][k]=a[1];if(/^\d+$/.test(a[2]))V[s.k][k]=a[2]}}
+ P=N;return true}
+async function loadPrices(){const old=mem.get('album30-p');if(usePrices(old))draw();if(self.claude||!/^http/.test(location.protocol))return;
+ const m=location.hostname.match(/^([\w-]+)\.github\.io$/),r=location.pathname.split('/')[1],L=[...(m&&r?[`https://raw.githubusercontent.com/${m[1]}/${r}/main/precios.json`]:[]),'./precios.json'];
+ for(const u of L)try{const x=await fetch(u,{cache:'no-cache'});if(!x.ok)continue;const d=await x.json();if(usePrices(d)){mem.set('album30-p',d);draw();return}}catch{}}
+const okUrl=u=>typeof u=='string'&&/^https:\/\/[^\s"<>]+$/i.test(u)?u:'';
+const srcs=['Facebook Marketplace','Grupo de Facebook','Mercado Libre','WhatsApp','Tienda o evento','Otro'];
+const cleanO=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,a])=>by[k]&&Array.isArray(a)).map(([k,a])=>[k,a.filter(x=>Number(x?.p)>0).map(x=>({i:String(x.i||'').slice(0,20)||Math.random().toString(36).slice(2,8),src:srcs.includes(x.src)?x.src:'Otro',p:Number(x.p),ship:Math.max(0,Number(x.ship)||0),url:okUrl(x.url),who:String(x.who||'').slice(0,60),t:/^\d{4}-\d\d-\d\d$/.test(x.t)?x.t:''}))]).filter(([,a])=>a.length));
+const saveO=()=>{if(db)return db.doc('meta/offers').set({o:O});mem.set('album30-of',O);return Promise.resolve()};
+const offShop=o=>({k:'of'+(o.who?o.src+'|'+plain(o.who):o.i),name:o.src+(o.who?', '+o.who:''),ship:o.ship,of:o});
+const topOff=c=>(O[c.id]||[]).slice().sort((a,b)=>a.p+a.ship-b.p-b.ship)[0];
+const shopUrl=(s,c)=>s.of?okUrl((O[c.id]||[]).find(o=>offShop(o).k==s.k)?.url):U[s.k]?.[c.id]||s.url(c);
+const priceAt=(s,c)=>s.of?(O[c.id]||[]).filter(o=>offShop(o).k==s.k).sort((a,b)=>a.p-b.p)[0]?.p||0:P[s.k][c.id];
+const day=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},dm=t=>t?t.split('-').reverse().slice(0,2).join('/'):'';
+const eurCop=c=>(P.eur?.[c.id]||0)*(P.eurusd||0)*P.trm;
+const word=c=>c.k?`Pikachu ${c.no}`:`${c.en.replace(/ \(.*/,'')} ${c.no}`, fb=t=>'https://www.facebook.com/marketplace/search/?query='+encodeURIComponent(t);
+function prices(id){const c=by[id],e=encodeURIComponent,m=ref(c),L=[...SH.filter(s=>P[s.k][id]).map(s=>({s,p:P[s.k][id],n:s.name,sub:'+ '+cop(s.ship)+' envío',u:shopUrl(s,c)})),...(O[id]||[]).map(o=>({o,p:o.p,s:{ship:o.ship},n:o.src,sub:[o.who,o.ship?'+ '+cop(o.ship)+' envío':'sin envío',dm(o.t)].filter(Boolean).join(', '),u:o.url}))].sort((a,b)=>a.p+a.s.ship-b.p-b.s.ship);
+ const line=(n,sub,p,u,x='')=>`<div class="pl"><span><b>${n}</b><small>${sub}</small></span><strong>${p}</strong>${u?`<a class="mini" href="${esc(u)}" target="_blank" rel="noopener">Ver</a>`:'<i></i>'}${x}</div>`;
+ $('ct').dataset.pic=id;$('ct').innerHTML=head(esc(label(c)))+`<section class="shop f"><h3>Dónde comprarla</h3>${L.map((x,i)=>line(esc(x.n)+(i==0&&L.length>1?' <em>La mejor</em>':''),esc(x.sub),cop(x.p),x.u,x.o?`<button class="x" data-offdel="${id}" data-i="${esc(x.o.i)}" aria-label="Borrar esta oferta">×</button>`:'')).join('')||'<p class="mut">Ninguna tienda que consulto la tiene hoy.</p>'}<button class="btn go" data-offnew="${id}">Anotar una oferta</button></section>
+<section class="shop f"><h3>Precio de mercado</h3>${line('TCGplayer','Estados Unidos',cop(m),'')}${eurCop(c)?line('Cardmarket','Europa',cop(eurCop(c)),''):''}<p class="mut">Son referencias para saber si un precio es bueno; no incluyen traerla a Colombia.</p></section>
+<section class="shop f"><h3>Buscar más ofertas</h3><div class="duo"><a class="btn" target="_blank" rel="noopener" href="${esc(fb(word(c)))}">Marketplace: esta carta</a><a class="btn" target="_blank" rel="noopener" href="${esc(fb('cartas pokemon 30 aniversario'))}">Marketplace: todo el set</a><a class="btn" target="_blank" rel="noopener" href="https://listado.mercadolibre.com.co/${e(plainDash('pokemon '+word(c)))}">Mercado Libre</a><a class="btn" target="_blank" rel="noopener" href="https://tcgcol.com/sets/${c.sec=='cla'?'30th-classic':'celebrations-30'}">TCGCol</a><a class="btn" target="_blank" rel="noopener" href="https://www.ebay.com/sch/i.html?_nkw=${e('Pokemon '+word(c)+' 30th Celebration')}">eBay</a></div></section>`;openDlg()}
+const plainDash=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* "15.000", "$ 15,000", "15 mil", "15k" */
+function pesos(t){const m=String(t).toLowerCase().match(/(\d[\d.,]*)\s*(mil\b|k\b)?/);if(!m)return 0;let n=m[1];if(m[2])return Math.round(parseFloat(n.replace(',','.'))*1000)||0;return parseInt(n.replace(/[.,]\d{1,2}$/,'').replace(/\D/g,''),10)||0}
+function guess(t){const m=t.match(/\b0*(\d{1,3})\s*\/\s*0*(\d{2,3})\b/);let id=m&&cardId(m[1]+'-'+m[2]);if(id)return id;const w=plain(t),h=C.filter(c=>!c.k&&plain(c.en).length>4&&w.includes(plain(c.en)));return h.length==1?h[0].id:''}
+function offer(id,d={}){$('ct').dataset.pic=id||'of';const u=okUrl(d.url)||'',src=d.src||(/mercadolibre/.test(u)?'Mercado Libre':/groups/.test(u)?'Grupo de Facebook':'Facebook Marketplace');
+ $('ct').innerHTML=head('Anotar oferta')+`<form class="shop f" id="of"><label for="oc">Carta</label><select id="oc" required><option value="">Elige la carta</option>${secs.slice(1).map(s=>`<optgroup label="${s[1]}">${C.filter(s[2]).map(c=>`<option value="${c.id}">${esc(label(c))}</option>`).join('')}</optgroup>`).join('')}</select>
+<div class="two"><div><label for="op">Precio</label><input id="op" inputmode="decimal" autocomplete="off" placeholder="15.000" required></div><div><label for="oe">Envío</label><input id="oe" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
+<label for="os">Dónde la viste</label><select id="os">${srcs.map(s=>`<option>${s}</option>`).join('')}</select><label for="ow">Vendedor (opcional)</label><input id="ow" autocomplete="off" maxlength="60"><p class="mut">Si le compras varias al mismo vendedor, escribe igual su nombre y el envío se cuenta una vez.</p><label for="ou">Enlace del anuncio (opcional)</label><input id="ou" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false"><p id="cfgMsg" role="status" hidden></p><button class="btn go">Guardar oferta</button></form>`;
+ $('oc').value=id||'';$('os').value=src;$('ou').value=u;$('op').value=d.p?String(d.p):'';$('of').onsubmit=async e=>{e.preventDefault();const k=$('oc').value,p=pesos($('op').value),ship=$('oe').value.trim()?pesos($('oe').value):0,url=$('ou').value.trim();if(!k)return say('Elige la carta.');if(p<100)return say('Escribe el precio en pesos, por ejemplo 15.000.');if(url&&!okUrl(url))return say('El enlace debe empezar por https://');
+  const old=O;O={...O,[k]:[...(O[k]||[]),{i:Math.random().toString(36).slice(2,8),src:$('os').value,p,ship,url,who:$('ow').value.trim(),t:day()}]};try{await saveO();draw();prices(k);const r=ref(by[k]);toast(p<=r*.8?'¡Buen precio! Está por debajo del mercado':'Oferta guardada')}catch{O=old;say('No se pudo guardar.')}};openDlg()}
+async function offDel(id,i){const old=O,a=(O[id]||[]).filter(o=>o.i!=i);O={...O};if(a.length)O[id]=a;else delete O[id];const undo=async()=>{O=old;try{await saveO()}catch{}draw();if($('dlg').open)prices(id)};try{await saveO();draw();prices(id);toast('Oferta borrada',undo)}catch{O=old;toast('No se pudo borrar')}}
+/* un anuncio compartido desde Facebook llega como ?st_text=… */
+function shared(){const q=new URLSearchParams(location.search),t=['st_title','st_text','st_url'].map(k=>q.get(k)||'').join(' ').trim();if(!t)return;history.replaceState(null,'',location.pathname);const m=t.match(/\$\s*(\d[\d.,]*(?:\s*(?:mil|k)\b)?)/i);offer(guess(t.replace(/https:\S+/g,'')),{url:t.match(/https:\/\/\S+/)?.[0],p:m?pesos(m[1]):0})}
 /* ---------- TCGdex: imágenes automáticas. Solo se enlazan; nada se descarga ni se guarda en la página ---------- */
 const DEX='https://api.tcgdex.net/v2/en/',PIC='https://assets.tcgdex.net/';
 /* clásicas: número impreso, número en el set 30th-c e identificador de la edición original (30th-c aún no trae imagen) */
@@ -332,7 +376,7 @@ async function useAuto(id){const old=CFG.map[id];delete CFG.map[id];try{await sa
 const b64=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(b)});
 async function backup(){say('Preparando la copia…');const pics={};let miss=0;for(const id in F)try{pics[id]=await b64(L[id]?.blob||await(await fetch(F[id].url)).blob())}catch{miss++}
  const q={},k={};for(const c of C){if(Q[c.id])q[c.id]=Q[c.id];if(K[c.id])k[c.id]=1}
- const t=JSON.stringify({app:'album30',v:1,q,k,img:CFG,pics}),name='album-30-copia.json',end=`Copia lista.${miss?` ${miss} fotos no se pudieron incluir.`:''}`;
+ const t=JSON.stringify({app:'album30',v:1,q,k,img:CFG,of:O,pics}),name='album-30-copia.json',end=`Copia lista.${miss?` ${miss} fotos no se pudieron incluir.`:''}`;
  try{if(self.claude){const d=await self.claude.use('downloads');if(!d)throw 0;await d.save({filename:name,data:t})}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}say(end)}
  catch{say('No se guardó el archivo.')}}
@@ -340,6 +384,7 @@ async function restore(f){let d;try{d=JSON.parse(await f.text())}catch{}if(d?.ap
  const ch={};for(const c of C){const n=Math.max(0,Math.min(99,Math.floor(Number(d.q[c.id])||0))),k=!n&&d.k?.[c.id]?1:0;if(n!=(Q[c.id]||0)||k!=(K[c.id]||0))ch[c.id]=[n,k]}
  let n=0;for(const[id,u]of Object.entries(d.pics||{}))if(by[id]&&/^data:image\/[\w.+-]+;base64,/i.test(u))try{say(`Restaurando foto ${n+1}…`);await savePhoto(id,await shrink(toBlob(u)));n++}catch{}
  if(d.img){setCfg(d.img);saveCfg().catch(()=>{});for(const r of document.querySelectorAll('[name=first]'))r.checked=r.value==CFG.first;if($('cfgUrl')){$('cfgUrl').value=CFG.base;$('cfgMap').value=Object.keys(CFG.map).length?JSON.stringify(CFG.map,null,1):''}}
+ if(d.of){O=cleanO(d.of);saveO().catch(()=>{})}
  put(ch,'Colección restaurada');cfgCount();dexInfo();say(`Listo: ${C.filter(q).length} cartas y ${n} fotos.`)}
 /* ---------- imágenes: foto propia (IndexedDB + copia en la cuenta) y fuente externa que configura el usuario ---------- */
 /* L = fotos en este dispositivo {url,blob,a}; R = copia en la cuenta {id de carta: id de archivo}; F = lo que se muestra */
@@ -391,7 +436,7 @@ function config(v){$('ct').dataset.pic='cfg';const t=v?.map??(Object.keys(CFG.ma
  $('ct').innerHTML=head('Imágenes')+`<section class="shop f"><h3>Automáticas</h3><p id="dexN"></p><fieldset><legend>Mostrar primero</legend><label><input type="radio" name="first" value="src">Imagen automática</label><label><input type="radio" name="first" value="mine">Mi foto</label></fieldset><button class="btn" data-dex>Volver a consultar TCGdex</button></section>
 <p id="cfgMsg" role="status" hidden></p>
 <section class="shop f"><h3>Mis fotos</h3><p id="cfgN"></p><p class="mut">Nombra cada archivo con su número: 027.jpg, 4-102.jpg</p><button class="btn" data-many>${svg('cam')}Elegir varias fotos</button></section>
-<section class="shop f"><h3>Copia de seguridad</h3><p class="mut">Lleva tus cartas, carrito y fotos entre Claude y tu sitio.</p><div class="duo"><button class="btn" data-backup>Guardar copia</button><button class="btn" data-restore>Restaurar copia</button></div></section>
+<section class="shop f"><h3>Copia de seguridad</h3><p class="mut">Lleva tus cartas, carrito, ofertas y fotos entre Claude y tu sitio.</p><div class="duo"><button class="btn" data-backup>Guardar copia</button><button class="btn" data-restore>Restaurar copia</button></div></section>
 <section class="shop f"><h3>Otra fuente</h3><p class="mut">Se usa cuando TCGdex no tiene la carta. Un enlace del JSON manda sobre TCGdex.</p>
 <label for="cfgUrl">URL base</label><input id="cfgUrl" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://ejemplo.com/cartas/{numero}.webp"><p class="mut">{numero} es 027 en el set, 4-102 en clásicas y R, G o B en Mew RGB.</p>
 <label for="cfgMap">JSON por número</label><textarea id="cfgMap" rows="4" autocapitalize="off" spellcheck="false" placeholder='{"027": "https://…/027.webp"}'></textarea><button class="btn" data-json>Abrir archivo JSON</button>
@@ -430,13 +475,14 @@ async function start(h){setS(mem.get('album30-ui4'));setS(h?.S);$('q').value=S.q
  setCfg(mem.get('album30-img'));
  try{for(const x of await store('readonly',o=>o.getAll())||[])if(by[x.id]&&x.blob)setL(x.id,x.blob,x.a);mix()}catch{}
  if(h?.cfg)config(h.cfg);
- if(!db){clearTimeout(slow);let seed={};try{seed=JSON.parse($('seed')?.textContent||'{}')}catch{}const had=mem.get('album30-q');Q=had||seed.q||{};K=(had?mem.get('album30-k'):seed.k)||{};if(!had&&seed.q){mem.set('album30-q',Q);mem.set('album30-k',K)}ready=true;loadDex();return draw()}
+ if(!db){clearTimeout(slow);let seed={};try{seed=JSON.parse($('seed')?.textContent||'{}')}catch{}const had=mem.get('album30-q');Q=had||seed.q||{};K=(had?mem.get('album30-k'):seed.k)||{};if(!had&&seed.q){mem.set('album30-q',Q);mem.set('album30-k',K)}O=cleanO(mem.get('album30-of'));ready=true;loadDex();loadPrices();draw();return shared()}
  db.collection('cards').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(slow);const n={},k={};s.docs.forEach(d=>{const x=d.data(),v=Number(x.q);if(!by[d.id])return;if(v>0)n[d.id]=Math.min(99,Math.floor(v));if(x.c)k[d.id]=1});for(const id in busy){n[id]=Q[id];k[id]=K[id]}Q=n;K=k;ready=true;draw()},()=>{clearTimeout(slow);msg('No se pudo abrir. Vuelve a cargar.')});
  loadDex();
  self.claude.use('assets').then(a=>{assets=a;if(a)upload()},()=>{});
+ db.doc('meta/offers').onSnapshot(s=>{if(s.exists){O=cleanO(s.data().o);draw()}},()=>{});
  db.doc('meta/images').onSnapshot(s=>{if(!s.exists)return;const d=s.data();if(JSON.stringify([d.base||'',d.v==2&&d.first=='mine'?'mine':'src',Object.entries(d.map||{}).sort()])==JSON.stringify([CFG.base,CFG.first,Object.entries(CFG.map).sort()]))return;setCfg(d);mem.set('album30-img',CFG);dexInfo();draw()},()=>{});
  db.collection('pics').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const n={};s.docs.forEach(d=>{const a=d.data().a;if(by[d.id]&&typeof a=='string'&&/^[\w-]+$/.test(a))n[d.id]=a});R=n;for(const id in L)if(L[id].a&&R[id]&&L[id].a!=R[id]&&!sending.has(id))dropL(id);mix();draw()},()=>{});
- db.doc('meta/prices').onSnapshot(s=>{const d=s.exists&&s.data();if(!d||!/^\d{4}-\d\d-\d\d$/.test(d.shopDate)||d.shopDate<base.shopDate)return;const num=(o,f)=>o?Object.fromEntries(Object.entries(o).filter(([k,v])=>by[k]&&Number(v)>0).map(([k,v])=>[k,Number(v)])):f;P={shopDate:d.shopDate,trm:Number(d.trm)||base.trm,usd:{...base.usd,...num(d.usd,{})},cop:num(d.cop,base.cop),php:num(d.php,base.php)};draw()},()=>{});
+ db.doc('meta/prices').onSnapshot(s=>{const d=s.exists&&s.data();if(!d||!/^\d{4}-\d\d-\d\d$/.test(d.shopDate)||d.shopDate<base.shopDate)return;const num=(o,f)=>o?Object.fromEntries(Object.entries(o).filter(([k,v])=>by[k]&&Number(v)>0).map(([k,v])=>[k,Number(v)])):f;P={...P,shopDate:d.shopDate,trm:Number(d.trm)||base.trm,usd:{...base.usd,...num(d.usd,{})},cop:num(d.cop,base.cop),php:num(d.php,base.php)};draw()},()=>{});
 }
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({S,cfg:vals()}));
 hot?.ready?hot.ready(start):start(hot?.data);
