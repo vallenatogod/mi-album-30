@@ -8,6 +8,7 @@ on:
     paths: ['scripts/precios.mjs', '.github/workflows/precios.yml', 'cartas.json']
 permissions:
   contents: write
+  issues: write
 concurrency: precios
 jobs:
   precios:
@@ -19,10 +20,12 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/precios.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add precios.json
+          git add precios.json historial.json
           git diff --cached --quiet || git commit -m "Precios del día"
           git pull --rebase origin main
           git push
