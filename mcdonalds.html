@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>McDonald’s 2023 · Mi álbum</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#121620"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Kanit:wght@700&display=swap">
+<style>:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#121620;color:#f4f1e6;font:500 16px/1.35 Figtree,system-ui,sans-serif;padding:16px;max-width:900px;margin:auto}
+h1{font:700 30px/1.05 Kanit,sans-serif;margin:10px 0}a{color:#6fd8ff}button,.btn{font:inherit;color:inherit;min-height:44px;border:1.5px solid #36405a;border-radius:13px;background:none;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 12px}
+.track{height:12px;background:#262e41;border-radius:9px;overflow:hidden;margin:8px 0}.track i{display:block;height:100%;background:#f7c948}
+nav{display:flex;gap:8px;overflow-x:auto;margin:14px 0}nav button{flex:none}[aria-pressed=true]{background:#f7c948;color:#1a1405;border-color:#f7c948}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 12px}article{display:flex;flex-direction:column;gap:6px}
+.face{position:relative;aspect-ratio:63/88;border-radius:12px;border:2px solid #36405a;background:#1b2130;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.8);opacity:.38}.own .face{border-color:#f7c948;box-shadow:0 4px 20px -6px #f7c948}.own img{filter:none;opacity:1}
+.tag{position:absolute;top:7px;right:7px;z-index:1;border-radius:99px;padding:2px 9px;font-size:13px;background:#121620e6;border:1.5px solid #a9b2c8}.own .tag{background:#35d07f;color:#04220f;border-color:#35d07f}
+.step{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;background:#1b2130;border-radius:13px;font-weight:800}.step button{border:0;font-size:22px}
+small,footer{color:#a9b2c8;font-size:14px}footer{margin:28px 0}</style></head><body>
+<a href="./">‹ Volver al 30 aniversario</a><h1>McDonald’s Match Battle 2023</h1>
+<div id="score"></div><div class="track"><i id="fill"></i></div>
+<nav id="nav"></nav><main id="grid"></main>
+<button id="copy" style="width:100%;margin-top:22px">Copiar lo que busco y mis repetidas</button>
+<footer>Las fotos muestran el mismo arte de la carta original (Escarlata y Púrpura), así que el número impreso puede ser otro. Los precios son de referencia en EE. UU. Imágenes de TCGdex; Pokémon es de sus titulares.</footer>
+<script>
+const names='Sprigatito 13,Fuecoco 36,Quaxly 52,Cetoddle 59,Cetitan 60,Pikachu 62,Pawmi 74,Kilowattrel 79,Flittle 100,Sandaconda 120,Klawf 122,Blissey 145,Tandemaus 160,Cyclizar 164,Kirlia 85'.split(',');
+const C=names.map((x,i)=>{const[n,o]=x.split(' '),s=n=='Pikachu'?'sv02':'sv01';return{no:i+1,n,src:['es','en'].map(l=>`https://assets.tcgdex.net/${l}/sv/${s}/${o.padStart(3,'0')}/high.webp`)}});
+const KEY='album-mcd23',$=i=>document.getElementById(i),pad=n=>String(n).padStart(3,'0');
+let Q={7:1,10:1,11:1,12:1,13:2,14:1,15:1},F='all',USD={},TRM=0;
+try{Q=JSON.parse(localStorage.getItem(KEY))||Q}catch{}
+const q=c=>Q[c.no]||0,tests={all:['Todas',()=>true],have:['Tengo',q],miss:['Faltan',c=>!q(c)],dup:['Repetidas',c=>q(c)>1]};
+const price=c=>USD[c.no]&&TRM?'≈ $'+(Math.round(USD[c.no]*TRM/100)*100).toLocaleString('es-CO'):'';
+function draw(){const h=C.filter(q).length;$('score').textContent=`Colección: ${h} / 15 cartas`;$('fill').style.width=h/15*100+'%';
+ $('nav').innerHTML=Object.entries(tests).map(([k,[t,f]])=>`<button data-f="${k}" aria-pressed="${k==F}">${t} (${C.filter(f).length})</button>`).join('');
+ $('grid').innerHTML=C.filter(tests[F][1]).map(c=>`<article class="${q(c)?'own':''}"><button class="face" data-t="${c.no}" aria-label="${q(c)?'Desmarcar':'Marcar'} ${c.n}">${c.n}<img src="${c.src[0]}" data-n="${c.no}" alt="" loading="lazy"><span class="tag">${q(c)?'✓ TENGO':'FALTA'}</span></button><div><b>#${pad(c.no)}/015 ${c.n}</b><br><small>${price(c)}</small></div>${q(c)?`<div class="step"><button data-c="${c.no}" data-d="-1" aria-label="Quitar una">−</button><span>${q(c)}</span><button data-c="${c.no}" data-d="1" aria-label="Sumar una">+</button></div>`:`<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/marketplace/search/?query=${encodeURIComponent(c.n+' mcdonalds 2023 pokemon')}">Buscar en Facebook</a>`}</article>`).join('')||'<p>Nada por aquí.</p>'}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Q))}catch{}draw()};
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.f){F=d.f;draw()}else if(d.t){const n=d.t;if((Q[n]||0)>1&&!confirm('Tienes varias. ¿Quitar todas?'))return;Q[n]=Q[n]?0:1;save()}else if(d.c){Q[d.c]=Math.max(0,(Q[d.c]||0)+ +d.d);save()}});
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG')return;const s=C[i.dataset.n-1].src,k=s.indexOf(i.getAttribute('src'))+1;if(s[k])i.src=s[k];else i.remove()},true);
+$('copy').onclick=()=>{const l=f=>C.filter(f).map(c=>`#${pad(c.no)} ${c.n}`).join(', ')||'ninguna';navigator.clipboard.writeText(`Pokémon McDonald’s 2023\nBusco: ${l(c=>!q(c))}\nRepetidas: ${l(c=>q(c)>1)}`).then(()=>$('copy').textContent='Lista copiada')};
+draw();
+(async()=>{const j=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+ try{TRM=(await j('precios.json')).trm}catch{}
+ try{const s=await j('https://api.tcgdex.net/v2/es/sets/2023sv').catch(()=>j('https://api.tcgdex.net/v2/en/sets/2023sv'));
+  await Promise.all(s.cards.map(async x=>{const c=C[parseInt(x.localId,10)-1];if(!c)return;if(x.image)c.src.unshift(x.image+'/high.webp');
+   try{const p=(await j('https://api.tcgdex.net/v2/en/cards/'+x.id)).pricing?.tcgplayer||{};const v=Object.values(p).map(y=>y?.marketPrice).filter(y=>y>0);if(v.length)USD[c.no]=Math.min(...v)}catch{}}))}catch{}
+ draw()})();
+</script></body></html>
